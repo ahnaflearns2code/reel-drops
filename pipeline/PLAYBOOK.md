@@ -32,6 +32,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - One real case per reel. A lesser-known case beats an overused one (Ponzi, Madoff and Lustig are crowded). Never repeat a case already in the Results log.
 - Hook in the first second: a weird fact + a famous name or company + a dollar figure on screen. No intro, no logo.
 - "📁 Case File #NNN" on screen in the first second.
+- Last ~2s before the cover frame: the next-file tease line (see Engagement & growth strategy).
 - Full arc: scheme → how it fooled everyone → collapse/arrest → sentence → twist.
 - Prefer cases with a villain people hate (bank, landlord, scammer who hit ordinary people), and a payback or outrage twist when the facts support it.
 - Open loop at the midpoint ("but that's not the crazy part…").
@@ -39,16 +40,38 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - Target length 40–45s (script ~100 words).
 - Fact-check against 2+ reliable sources. Real names: stick to the public record; say "allegedly" for anything unproven. No cases involving minors, sexual crimes, or living private individuals who were never charged.
 
-## Caption rules
-- First line = the hook.
-- 2–4 short lines of story.
-- Close with a question people will argue about ("Was 5 years enough for $122M?"), not a yes/no.
-- Share line: "Send this to the friend who'd fall for this."
-- Follow line tied to the series ("Follow — tomorrow's case is worse").
-- Sometimes: "Next file: A or B? Comment below." Make the winner and credit the commenter.
-- No generic engagement bait ("comment YES").
-- Mark as AI-generated.
-- While ElevenLabs is on the free plan: add "Voice: elevenlabs.io". Drop it once the account shows a paid tier.
+## Engagement & growth strategy (followers first, then shares, comments, likes)
+Never use generic CTAs: no "like and subscribe", "follow for more", "smash that", "comment YES", "subscribe for a new case every day". Every engagement driver must come from the story itself.
+
+Followers
+- Series identity: "📁 CASE FILE #NNN" on screen in the first second, same cover style every day, so the profile grid looks like a show worth following.
+- Next-file tease: in the final ~2s before the cover frame, show one on-screen line teasing tomorrow's case by its hook (e.g. "NEXT FILE: the man who sold the same bridge twice"). No "follow" wording; the tease is the reason to follow. Pick tomorrow's case when making today's and record it in the Next up queue below, then make that case tomorrow.
+- Two-part cases about once a week for a big story: Part 1 ends on the cliffhanger, Part 2 posts the next day at the same time. Compare follows on Part 1 vs normal reels.
+
+Comments
+- End the caption with a question that has two defensible sides, tied to the twist (was the punishment fair, who's really to blame, would you have taken the deal). Not yes/no about liking the video.
+- Once per reel the narrator takes one clearly-opinion stance people will push back on (e.g. "honestly, the smartest person in this story was the guy who caught him"). Opinions only, never a new factual claim about a real person.
+- Guess-before-reveal: before a big number is revealed, flash "GUESS THE AMOUNT 👇" for ~1s, then reveal it.
+- About once a week the caption offers two candidate cases ("Next file: the fake heiress or the $60B Ponzi?"); make the winner and say on screen "picked by you".
+- Leave one deliberate unanswered detail in the caption that people will ask about.
+
+Shares & saves
+- Prefer cases tied to things viewers use (fast food, Amazon, banks, sneakers, phones, games): people send those to friends.
+- When the case maps to a scam still running today, end the caption with one line "How to spot this today: ..." (save trigger).
+- Put the most unbelievable number on screen big; that's what gets screenshotted and sent.
+
+Caption format
+- Line 1 = the hook. Then 2–4 short story lines. Then the two-sided question. Then "📁 Case File #NNN". Then the free-plan voice credit (only while ElevenLabs is free). Then 5–8 hashtags.
+- YouTube description: same story lines + question + sources. TikTok: short version of the same.
+- Mark as AI-generated everywhere.
+
+Ahnaf's part (Buffer can't do these)
+- Reply to comments in the first hour after posting.
+- Pin a comment with a bonus fact (Buffer's first-comment feature needs a paid Buffer plan).
+
+## Next up queue
+(Today's run fills tomorrow's case here; tomorrow's run makes it and adds the next one.)
+- (empty: the 2026-12-02 run picks freely, then fills this)
 
 ## Animation standards
 - Style: detailed big-head cartoon characters with detailed backgrounds.
@@ -73,7 +96,8 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - Likes, comments, shares, saves, engagement rate
 - Shares and saves per 1,000 reach
 - Compare against #003 and against the running average, per platform. Note what was different about the reel and whether it helped.
-- Follows per reel come from Instagram Insights (Ahnaf sends screenshots).
+- Comments per 1,000 reach.
+- Follows per reel come from Instagram Insights (Ahnaf sends screenshots); treat follows as the top-priority metric when he provides them.
 
 ## Testing
 - Change only 1–2 things at a time so results are attributable.
