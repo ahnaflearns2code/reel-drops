@@ -99,9 +99,15 @@ Ahnaf's part (Buffer can't do these)
 - Comments per 1,000 reach.
 - Follows per reel come from Instagram Insights (Ahnaf sends screenshots); treat follows as the top-priority metric when he provides them.
 
-## Testing
-- Change only 1–2 things at a time so results are attributable.
-- Each week tests one new idea against the playbook.
+## Testing (one change at a time)
+- Test exactly ONE variable at a time. Everything else stays the same as the current best version.
+- Keep each test for 3 reels in a row before judging it: one reel's numbers are mostly luck (the case itself changes every day).
+- Judge it against the running average of the 3 reels before the test, on % watched first, then 3-second skip rate, then shares+saves per 1,000 reach. Keep the change only if it wins clearly; otherwise revert.
+- Testable variables, in priority order: (1) hook style of the first 2 seconds, (2) reel length, (3) caption question style, (4) next-file tease wording, (5) cover design, (6) music/SFX intensity. Story choice is not a test variable.
+- Log every test in the Experiment log below: start date, variable, version A vs B, the 3 reels, result, decision.
+
+## Experiment log
+- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s). Test: 40–45s (~100-word script). Decide after 3 reels.
 
 ## Sunday deep review
 - Rank the week's reels per platform by % watched, shares and saves per 1,000 reach.
