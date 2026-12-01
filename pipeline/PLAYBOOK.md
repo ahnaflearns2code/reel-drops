@@ -7,11 +7,11 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 ## Channels (Buffer)
 - Instagram (channel 6b09ce468541f09ecbc5b7d1): Reel, share to feed, AI-generated on.
 - TikTok (channel 6b0f425f8541f09ecb1097af): AI-generated on, title = hook headline, short caption.
-- YouTube (channel 6b0f3e0b8541f09ecbc5b7d1): Short, category 24 Entertainment, AI-generated on, not made for kids. Title = hook headline (under 100 chars); description = story + debate question + sources.
+- YouTube (channel 6b0f3e0b8541f09ecb10737b; corrected 2026-12-01, the old ID here was wrong): Short, category 24 Entertainment, AI-generated on, not made for kids. Title = hook headline (under 100 chars); description = story + debate question + sources.
 - Free Buffer plan: 3 channels max (all used), 10 scheduled posts at a time.
 
 ## ElevenLabs credits
-- Plan from Dec 2026: Starter, 30,000 credits/month, as a 1-month test. Budget about 1,000 credits per reel (narration ~750 + transcription ~275); exports are free. One take per reel; retake only if the read is clearly broken.
+- Plan from Dec 2026: Starter (paid), ~32,700 credits/month, resets ~Jan 1 2027, as a 1-month test. Paid tier = no "Voice: elevenlabs.io" credit in captions. Budget about 1,000 credits per reel (narration ~750 + transcription ~275); exports are free. One take per reel; retake only if the read is clearly broken.
 - If fewer than 1,200 credits remain, do not start a reel: notify Ahnaf instead.
 
 ## Posting
@@ -19,6 +19,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - One reel per day max: before making a reel, check Buffer (list_posts status scheduled/sent). If a Case Files post is already scheduled or sent for today's date (America/Toronto), do NOT make another reel today; do the analysis and playbook update only, and report that.
 - Post time: 7:30 PM America/Toronto every day. The daily run starts ~5:40 PM and schedules the posts for 7:30 PM.
 - ElevenLabs export links expire on the hour, roughly 2–3 hours after they're fetched. Fetch the export URL as the very last step before creating the Buffer posts.
+- Check the link's `Expires=` unix time before posting: it must be at least 20 min after the 7:30 PM post time (00:30 UTC, or 23:30 UTC in summer time). A link fetched before ~6 PM Toronto can expire at 7:00 PM, before the post goes out (this happened to #004 on 2026-12-01 and was caught and refreshed). If it's too early, wait until after 6 PM Toronto and fetch again, then edit the Buffer posts' video URL.
 - Timing test (after week 1): the Sunday review may propose a different post time; tell Ahnaf the recommendation rather than changing the schedule silently.
 
 ## Cover / thumbnail (every video)
@@ -71,7 +72,8 @@ Ahnaf's part (Buffer can't do these)
 
 ## Next up queue
 (Today's run fills tomorrow's case here; tomorrow's run makes it and adds the next one.)
-- (empty: the 2026-12-02 run picks freely, then fills this)
+- 2026-12-02 (#005), suggested, not yet fact-checked: Wendy's chili finger (2005). Woman claimed a finger in her Wendy's chili; Wendy's lost millions in sales; the finger came from her husband's coworker's workplace accident; both went to prison. Fast-food tie = share trigger. No on-screen tease promised, so the run may swap it if facts don't hold up.
+- Backup: "Fat Leonard" (Leonard Francis) US Navy bribery, escaped house arrest, sent home in a 2023 prisoner swap.
 
 ## Animation standards
 - Style: detailed big-head cartoon characters with detailed backgrounds.
@@ -122,4 +124,8 @@ Ahnaf's part (Buffer can't do these)
 - 2026-11-27 · #001 Eiffel Tower (Lustig) · 178 views · ~36% · 0 shares · 0 saves · first episode · baseline
 - 2026-11-27 · #002 Poyais (MacGregor) · 137 views · 36% · 0 · 0 · posted 7:10 PM · below baseline
 - 2026-12-01 · #003 Salad Oil → Buffett · 999 views · 51% · 0 · 0 · weird-fact + famous-name hook, posted ~12:10 AM · best so far
-- 2026-12-01 · #004 McDonald's Monopoly (Jacobson) · scheduled 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b0f3aca07551f3ded5393eb, 6b0f42c25cc14d2c869d35f1, 6b0f41ca4d8d8b8a733a8ea6) · 53s (longer than target), first designed cover, debate-question caption · stats pending
+  - update 2026-12-01 run (IG only, ~18h old): 1,075 views · reach 802 · views/reach 1.34 · avg 31s of 62s = 50% · 7 likes · 0 comments/shares/saves · 408 min watched. Still ~7x the views of #001/#002 and +14 pts on % watched. Weak spot: zero shares/saves/comments; the engagement strategy (two-sided question, next-file tease) starts with #004/#005.
+- 2026-12-01 · #004 McDonald's Monopoly (Jacobson) · scheduled 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b0f3aca07551f3ded5393eb, 6b0f42c25cc14d2c869d35f1, 6b0f41ca4d8d8b8a733a8ea6) · 53s (longer than target), first designed cover, debate-question caption, no next-file tease · stats pending (judge 2026-12-03 run). Video link refreshed at ~6 PM run because the original expired 7:00 PM; caption credit dropped (paid tier).
+
+## Running averages (Instagram, Case Files reels)
+- After #003 (3 reels): views 463 · % watched 40% (36/36/50) · shares+saves per 1k reach 0. TikTok and YouTube start with #004.
