@@ -65,6 +65,7 @@ Caption format
 - Line 1 = the hook. Then 2–4 short story lines. Then the two-sided question. Then "📁 Case File #NNN". Then the free-plan voice credit (only while ElevenLabs is free). Then 5–8 hashtags.
 - YouTube description: same story lines + question + sources. TikTok: short version of the same.
 - Mark as AI-generated everywhere.
+- Instagram and TikTok turn "#004" into a hashtag link. In captions write "📁 Case File No. 004" (on-screen text keeps #NNN).
 
 Ahnaf's part (Buffer can't do these)
 - Reply to comments in the first hour after posting.
