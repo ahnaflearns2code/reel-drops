@@ -16,6 +16,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 
 ## Posting
 - 1 reel per day, every day, same video to Instagram, TikTok and YouTube.
+- One reel per day max: before making a reel, check Buffer (list_posts status scheduled/sent). If a Case Files post is already scheduled or sent for today's date (America/Toronto), do NOT make another reel today; do the analysis and playbook update only, and report that.
 - Post time: 7:30 PM America/Toronto every day. The daily run starts ~5:40 PM and schedules the posts for 7:30 PM.
 - ElevenLabs export links expire on the hour, roughly 2–3 hours after they're fetched. Fetch the export URL as the very last step before creating the Buffer posts.
 - Timing test (after week 1): the Sunday review may propose a different post time; tell Ahnaf the recommendation rather than changing the schedule silently.
