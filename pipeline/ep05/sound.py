@@ -1,4 +1,5 @@
-"""Synthesised SFX + music bed for Case Files #005 (no samples). Writes bed.wav."""
+"""Soft SFX bed for Case Files #005 (no music: music is an ElevenLabs acoustic track mixed in the composition,
+per the 2026-12-02 sound rule). Writes bed.wav."""
 import json, math
 import numpy as np
 from scipy.io import wavfile
@@ -174,9 +175,16 @@ def buzzer():
     return lp(s, 1800) * np.minimum(1, (n - np.arange(n)) / (0.05 * SR))
 
 
-cuts = [4.08, 6.7, 9.6, 14.5, 17.8, 22.2, 24.4, 27.6, 31.3, 35.6, 38.6, 42.45, 47.35]
+_boom, _riser, _buzzer, _siren, _scratch = boom, riser, buzzer, siren, scratch
+boom = lambda *a, **k: lp(_boom(*a, **k), 2500) * 0.4
+riser = lambda *a, **k: lp(_riser(*a, **k), 4000) * 0.35
+buzzer = lambda *a, **k: lp(_buzzer(*a, **k), 1200) * 0.4
+siren = lambda *a, **k: lp(_siren(*a, **k), 2000) * 0.35
+scratch = lambda *a, **k: _scratch(*a, **k) * 0.5
+
+cuts = [9.6, 22.2, 31.3, 42.45]  # soft whooshes on the big beat changes only
 for c in cuts:
-    add(whoosh(0.4), c - 0.2, 0.55, pan=rng.uniform(-0.3, 0.3))
+    add(lp(whoosh(0.4), 5000), c - 0.2, 0.3, pan=rng.uniform(-0.3, 0.3))
 
 add(boom(1.4, 50), 0.0, 0.85)
 add(pop(700), 0.05, 0.6)
@@ -309,18 +317,6 @@ def section(t0, t1, mode='min', drums=True, hats2=False, melody=True, gain=1.0):
         t += beat
 
 
-section(0.0, 4.08, 'min', drums=True, gain=0.9)
-section(4.08, 22.2, 'min', drums=True, gain=1.0)
-section(24.4, 31.3, 'min', drums=True, hats2=True, gain=1.0)
-section(31.3, 35.6, 'maj', drums=True, gain=0.9)
-section(35.6, 38.6, 'maj', drums=False, gain=0.8)
-section(38.6, 47.35, 'min', drums=True, hats2=True, gain=1.0)
-section(47.35, D, 'maj', drums=False, gain=0.8)
-# low drone under the whisper beat
-n = int((24.4 - 22.2) * SR)
-tt = np.arange(n) / SR
-drone = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 82.4 * tt)) * np.minimum(1, tt / 0.3) * 0.25
-madd(drone, 22.2)
 # duck music under speech
 ducker = np.ones(N)
 for w, s, e in WORDS:
@@ -331,11 +327,13 @@ music *= ducker * 0.32
 
 L += music
 R += music
+L = lp(L, 7500)
+R = lp(R, 7500)
 mix = np.stack([L, R], axis=1)
 # fade the very end, soft limit
 fade = int(0.6 * SR)
 mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 peak = np.max(np.abs(mix))
-mix = np.tanh(mix / max(peak, 1e-9) * 1.4) / np.tanh(1.4) * 0.5  # peak ~ -6 dBFS
+mix = np.tanh(mix / max(peak, 1e-9) * 1.2) / np.tanh(1.2) * 0.35  # peak ~ -9 dBFS, soft
 wavfile.write('bed.wav', SR, (mix * 32767).astype(np.int16))
 print('peak', peak, 'rms', float(np.sqrt(np.mean(mix ** 2))))
