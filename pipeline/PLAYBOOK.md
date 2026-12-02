@@ -88,9 +88,17 @@ Ahnaf's part (Buffer can't do these)
 
 ## Sound standards
 - Narration: expressive ElevenLabs voice with direction (tension, surprise, a pause before the twist). Never flat or monotone.
-- Layered sound effects on nearly every beat: whooshes on cuts, risers before reveals, hits/booms on twists, themed effects (cash register, typewriter, gavel, sirens), room tone per scene.
-- Music matches the story beat (tension → reveal → payoff) and ducks under the voice.
-- No dead silence. Mix loud and clean: voice always clearly on top.
+- Background music (updated 2026-12-02 — Ahnaf: the music sounded synthetic/AI, too sharp and robotic):
+  - No code-generated or synthesized music: no oscillator tones (sine/square/saw), no chiptune, no bright synth leads, arps or buzzy basslines.
+  - Music must sound like real instruments: soft piano, muted/pizzicato strings, upright bass, brushed drums, warm low pads, noir-jazz or lo-fi feel. If generating it (e.g. ElevenLabs music), prompt for "warm, acoustic, real instruments, soft, mellow, no synths, no electronic leads" and avoid "epic", "EDM", "cinematic hits". Check the credit cost first and stay inside the per-reel budget.
+  - Soften the music bed before mixing: low-pass around 6–8 kHz, cut 2–5 kHz by ~3–4 dB, add light room reverb. No hard-clipped or limiter-pumped music.
+  - Keep it quiet: music about 18–22 dB under the voice while narration plays, rising only in gaps. No music stinger louder than the voice.
+  - Reusable track (from #005): ElevenLabs Music v2.5, 45.0s acoustic noir-jazz (felt piano, pizzicato strings, upright bass, brushes, fade-out in the last 3s), made in flow n0i3hpHDva5yp4H8inzS (music node d37QJTR9vDjZlf0RFrqt, generation Mdz6HzHgOnSB8G7H44wj), softened by an Audio Effects node (small_room, distance 0.35, free; node nm1HNBnNUDY0if4l7U2K, generation enNq96PXZY7Y9VDaTrRx, 45.67s). Reuse it in each new flow (creative_add_flow_asset_node with the softened generation id) instead of paying ~700 credits for new music every day.
+  - The composition has no trim: its length = the longest track. So the music must never be longer than the video. Build each reel to at least 45.0s (Test 1 reels: exactly 45.0s, padding the tease/cover). A 55s track made on 2026-12-02 (generation zbQosmSvoTh0cydtz7xk) stretched the #005 export to 55.7s and was dropped; don't use it.
+  - Mixing: the workspace can't download ElevenLabs audio, so the music can't be EQ'd or ducked in code. Put it as a third composition track (fade_in 0.5, fade_out 1.5) at volume ~0.12 (about −18 dB) under voice 1.0 and the SFX bed 0.85.
+- Sound effects: prefer natural, recorded-sounding effects (paper, footsteps, typewriter, gavel, cash register, crowd murmur, room tone) over synthetic whooshes/risers/booms. Keep risers and hits soft and short, a few per reel, not on every cut. From #005 the code SFX bed is low-passed at 7.5 kHz, peaks ~−9 dBFS, booms/risers/buzzers/sirens cut to ~35–40% and low-passed, whooshes only on the 4 biggest beat changes (see ep05/sound.py).
+- No dead silence. Mix clean: voice always clearly on top.
+- Listen check before posting: play the first 10 seconds of the final mix. If the music sounds bright, buzzy, metallic or "robotic", lower it, soften it further, or swap the track. (Scheduled runs can't download the ElevenLabs export to listen; until that's possible, keep music at ~0.12 and ask Ahnaf to flag any reel that sounds off.)
 
 ## Metrics to analyze per reel (from Buffer, 24–48h after posting)
 - Views, reach, views ÷ reach (replays)
@@ -110,8 +118,9 @@ Ahnaf's part (Buffer can't do these)
 - Log every test in the Experiment log below: start date, variable, version A vs B, the 3 reels, result, decision.
 
 ## Experiment log
-- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s; IG 49%/56% watched). Test: 40–45s. Reel 1 of 3 = #005 at 48.9s (overshot: 106-word script read at 47.2s; next two reels use 85–90 words). Decide after 3 reels.
+- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s; IG 49%/56% watched). Test: 40–45s. Reel 1 of 3 = #005 at 48.9s (overshot: 106-word script read at 47.2s). Reels 2–3 (#006, #007): 85–90 words, final video exactly 45.0s (also needed so the reusable 45s music track fits). Decide after 3 reels.
   - Note: #005 also adds the next-file tease, GUESS THE AMOUNT flash and narrator opinion line for the first time. These are standing engagement rules, not test variables, but they overlap Test 1, so judge Test 1 on % watched only and read shares/saves/comments separately.
+- Note 2026-12-02: the softer, real-instrument music change (Sound standards) is a quality fix requested by Ahnaf, not a test; it applies from #005 alongside Test 1.
 
 ## Sunday deep review
 - Rank the week's reels per platform by % watched, shares and saves per 1,000 reach.
@@ -130,7 +139,7 @@ Ahnaf's part (Buffer can't do these)
 - 2026-12-01 · #004 McDonald's Monopoly (Jacobson) · posted 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b0f3aca07551f3ded5393eb, 6b0f42c25cc14d2c869d35f1, 6b0f41ca4d8d8b8a733a8ea6) · 53s (longer than target), first designed cover, debate-question caption, no next-file tease · stats pending (judge 2026-12-03 run). Video link refreshed at ~6 PM run because the original expired 7:00 PM; caption credit dropped (paid tier).
   - update 2026-12-02 run (IG ~18h old at metrics refresh): 1,546 views · reach 995 · views/reach 1.55 · avg 29.9s of 53s = 56% · 20 likes · 0 comments · 0 shares · 0 saves · 525 min watched. vs #003 (same age-ish): views +32%, % watched +7 pts (49→56), likes 2x, replays up (1.34→1.55). Different: 53s vs 62s, designed cover frame, 7:30 PM post time vs ~12:10 AM, debate-question caption. Verdict: best so far on IG; shorter + prime-time posting likely helped watch %. Debate question did NOT produce comments (0); engagement levers still not firing.
   - TikTok: 10 views · avg 18.2s of 53s = 34% · 0 likes (new account, no distribution yet). YouTube: 0 views reported, but Buffer last refreshed YouTube metrics 2 min after posting, so treat as unknown.
-- 2026-12-02 · #005 Wendy's chili finger (Anna Ayala, 2005) · IG + TikTok + YouTube Short at 7:30 PM · 48.9s (Test 1 reel 1, overshot 45s target) · first reel with next-file tease (Fat Leonard), GUESS THE AMOUNT flash before $21M, narrator opinion ("Nine years feels cheap"), twist in last 5s ($50 debt), fast-food share trigger, "catch" detail left in caption · stats pending (judge in 2026-12-04 run)
+- 2026-12-02 · #005 Wendy's chili finger (Anna Ayala, 2005) · IG + TikTok + YouTube Short at 7:30 PM · 48.9s (Test 1 reel 1, overshot 45s target) · first reel with acoustic ElevenLabs music (45s noir-jazz at 0.12, fades before the twist) + softened SFX bed, next-file tease (Fat Leonard), GUESS THE AMOUNT flash before $21M, narrator opinion ("Nine years feels cheap"), twist in last 5s ($50 debt), fast-food share trigger, "catch" detail left in caption · stats pending (judge in 2026-12-04 run)
 
 ## Running averages (Instagram, Case Files reels)
 - After #003 (3 reels): views 463 · % watched 40% (36/36/50) · shares+saves per 1k reach 0. TikTok and YouTube start with #004.
