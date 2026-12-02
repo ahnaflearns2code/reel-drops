@@ -38,7 +38,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - Prefer cases with a villain people hate (bank, landlord, scammer who hit ordinary people), and a payback or outrage twist when the facts support it.
 - Open loop at the midpoint ("but that's not the crazy part…").
 - End on the twist in the last 5 seconds, then loop back to the start visually.
-- Target length 40–45s (script ~100 words).
+- Target length 40–45s. Brian on eleven_v4 with audio tags reads ~2.25 words/s plus pauses: 106 words came out at 47.2s (#005). Write 85–90 words to land 40–45s including the 1.5s tease + cover.
 - Fact-check against 2+ reliable sources. Real names: stick to the public record; say "allegedly" for anything unproven. No cases involving minors, sexual crimes, or living private individuals who were never charged.
 
 ## Engagement & growth strategy (followers first, then shares, comments, likes)
@@ -73,8 +73,8 @@ Ahnaf's part (Buffer can't do these)
 
 ## Next up queue
 (Today's run fills tomorrow's case here; tomorrow's run makes it and adds the next one.)
-- 2026-12-02 (#005), suggested, not yet fact-checked: Wendy's chili finger (2005). Woman claimed a finger in her Wendy's chili; Wendy's lost millions in sales; the finger came from her husband's coworker's workplace accident; both went to prison. Fast-food tie = share trigger. No on-screen tease promised, so the run may swap it if facts don't hold up.
-- Backup: "Fat Leonard" (Leonard Francis) US Navy bribery, escaped house arrest, sent home in a 2023 prisoner swap.
+- 2026-12-03 (#006), PROMISED ON SCREEN in #005's tease ("NEXT FILE: The man who bought the U.S. Navy... then cut off his ankle monitor"): "Fat Leonard" (Leonard Glenn Francis, Glenn Defense Marine Asia). Overbilled the US Navy tens of millions (~$35M) while bribing officers with cash, luxury hotels, dinners; cut off his ankle monitor in San Diego in Sept 2022 weeks before sentencing; caught in Venezuela; sent back in the Dec 2023 US–Venezuela prisoner swap; sentenced Nov 2024 to 15 years. Fact-check every figure (NPR 2023-12-20, NBC/CBS/PBS 2024 sentencing). Keep it to money/bribery; leave out the sex-party details.
+- Backup (#007): Wells Fargo fake accounts (bank villain; millions of accounts opened without customers' consent; $3B settlement in 2020). Fact-check before use.
 
 ## Animation standards
 - Style: detailed big-head cartoon characters with detailed backgrounds.
@@ -110,7 +110,8 @@ Ahnaf's part (Buffer can't do these)
 - Log every test in the Experiment log below: start date, variable, version A vs B, the 3 reels, result, decision.
 
 ## Experiment log
-- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s). Test: 40–45s (~100-word script). Decide after 3 reels.
+- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s; IG 49%/56% watched). Test: 40–45s. Reel 1 of 3 = #005 at 48.9s (overshot: 106-word script read at 47.2s; next two reels use 85–90 words). Decide after 3 reels.
+  - Note: #005 also adds the next-file tease, GUESS THE AMOUNT flash and narrator opinion line for the first time. These are standing engagement rules, not test variables, but they overlap Test 1, so judge Test 1 on % watched only and read shares/saves/comments separately.
 
 ## Sunday deep review
 - Rank the week's reels per platform by % watched, shares and saves per 1,000 reach.
@@ -126,7 +127,11 @@ Ahnaf's part (Buffer can't do these)
 - 2026-11-27 · #002 Poyais (MacGregor) · 137 views · 36% · 0 · 0 · posted 7:10 PM · below baseline
 - 2026-12-01 · #003 Salad Oil → Buffett · 999 views · 51% · 0 · 0 · weird-fact + famous-name hook, posted ~12:10 AM · best so far
   - update 2026-12-01 run (IG only, ~18h old): 1,075 views · reach 802 · views/reach 1.34 · avg 31s of 62s = 50% · 7 likes · 0 comments/shares/saves · 408 min watched. Still ~7x the views of #001/#002 and +14 pts on % watched. Weak spot: zero shares/saves/comments; the engagement strategy (two-sided question, next-file tease) starts with #004/#005.
-- 2026-12-01 · #004 McDonald's Monopoly (Jacobson) · scheduled 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b0f3aca07551f3ded5393eb, 6b0f42c25cc14d2c869d35f1, 6b0f41ca4d8d8b8a733a8ea6) · 53s (longer than target), first designed cover, debate-question caption, no next-file tease · stats pending (judge 2026-12-03 run). Video link refreshed at ~6 PM run because the original expired 7:00 PM; caption credit dropped (paid tier).
+- 2026-12-01 · #004 McDonald's Monopoly (Jacobson) · posted 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b0f3aca07551f3ded5393eb, 6b0f42c25cc14d2c869d35f1, 6b0f41ca4d8d8b8a733a8ea6) · 53s (longer than target), first designed cover, debate-question caption, no next-file tease · stats pending (judge 2026-12-03 run). Video link refreshed at ~6 PM run because the original expired 7:00 PM; caption credit dropped (paid tier).
+  - update 2026-12-02 run (IG ~18h old at metrics refresh): 1,546 views · reach 995 · views/reach 1.55 · avg 29.9s of 53s = 56% · 20 likes · 0 comments · 0 shares · 0 saves · 525 min watched. vs #003 (same age-ish): views +32%, % watched +7 pts (49→56), likes 2x, replays up (1.34→1.55). Different: 53s vs 62s, designed cover frame, 7:30 PM post time vs ~12:10 AM, debate-question caption. Verdict: best so far on IG; shorter + prime-time posting likely helped watch %. Debate question did NOT produce comments (0); engagement levers still not firing.
+  - TikTok: 10 views · avg 18.2s of 53s = 34% · 0 likes (new account, no distribution yet). YouTube: 0 views reported, but Buffer last refreshed YouTube metrics 2 min after posting, so treat as unknown.
+- 2026-12-02 · #005 Wendy's chili finger (Anna Ayala, 2005) · IG + TikTok + YouTube Short at 7:30 PM · 48.9s (Test 1 reel 1, overshot 45s target) · first reel with next-file tease (Fat Leonard), GUESS THE AMOUNT flash before $21M, narrator opinion ("Nine years feels cheap"), twist in last 5s ($50 debt), fast-food share trigger, "catch" detail left in caption · stats pending (judge in 2026-12-04 run)
 
 ## Running averages (Instagram, Case Files reels)
 - After #003 (3 reels): views 463 · % watched 40% (36/36/50) · shares+saves per 1k reach 0. TikTok and YouTube start with #004.
+- After #004 (4 reels, latest Buffer numbers 2026-12-02): views 759 (178/137/1,175/1,546) · % watched 44% (36/35/49/56) · likes per 1k reach 10.8 (#003 11.5, #004 20.1) · shares+saves per 1k reach 0 · comments per 1k reach 0.3. TikTok (#004 only): 10 views, 34%. YouTube: no reliable data yet.
