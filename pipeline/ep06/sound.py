@@ -223,12 +223,22 @@ cuts = [7.6, 21.75, 28.8, 37.5]  # soft whooshes on the big beat changes only
 for c in cuts:
     add(lp(whoosh(0.4), 5000), c - 0.2, 0.3, pan=rng.uniform(-0.3, 0.3))
 
-add(waves(4.9), 0.0, 0.8)
-add(boom(1.4, 50), 0.0, 0.85)
-add(cha_ching(), 0.08, 0.45)
-add(horn(1.8), 0.6, 0.6)
-add(thud(), W_at('Navy...'), 0.8)
-add(sizzle(1.4), W_at('steak') - 0.1, 0.8)
+add(waves(2.8), 0.0, 0.8)
+# OPENING 0-5s at full strength (2026-12-03 opening-energy rule): unsoftened impacts, ka-ching, scratch into the 2nd jolt
+add(_boom(1.4, 50), 0.0, 0.7)
+add(cha_ching(), 0.05, 0.9)
+add(horn(1.6), 0.4, 0.7)
+add(_boom(1.0, 60), W_at('U.S.'), 0.55)
+add(thud(), W_at('U.S.'), 1.0)
+add(cha_ching(), W_at('U.S.') + 0.05, 0.6)
+add(_scratch(), 2.55, 0.9)
+add(whoosh(0.4), 2.62, 0.6)
+add(_boom(1.6, 45), W_at('steak'), 0.85)
+add(thud(), W_at('steak'), 1.0)
+add(sizzle(1.6), W_at('steak') + 0.05, 1.0)
+add(flutter(2.0), 2.8, 0.9)
+add(cha_ching(), W_at('dinners.'), 0.8)
+add(thud(), W_at('dinners.'), 0.9)
 add(pop(900), W_at('Leonard'), 0.6)
 add(thud(), W_at('Fat'), 0.8)
 for k in range(5):
@@ -271,6 +281,8 @@ add(thud(), W_at('Fifteen'), 0.8)
 add(thud(), W_at('bargain.'), 0.7)
 add(pop(900), 43.98, 0.6)
 add(bell((1046, 1318, 1568), 1.5), 44.03, 0.4)
+# twist at full strength too
+add(_boom(1.2, 50), W_at('prisoner'), 0.5)
 
 L = lp(L, 7500)
 R = lp(R, 7500)

@@ -434,30 +434,74 @@ def set_night(ctx, t):
 
 
 # ---------------------------------------------------------------- shots
-@shot(0.0, 4.95, z0=1.16, z1=1.0, pan=(0, -20))
-def s_hook(ctx, t, lt):
-    set_harbor(ctx, t)
-    warship(ctx, 560, 1260, 1.0, t, label='U.S. NAVY')
-    # money banner from frame 1 (dollar figure + famous name in the first second)
-    k = pop(lt, 0.25)
+def price_tag(ctx, x, y, s, t, label='$35,000,000', sold=0.0):
+    sw = math.sin(t * 2.6) * 0.1
     ctx.save()
-    ctx.translate(540, 470)
-    ctx.scale(k, k)
-    ctx.rotate(-0.04)
-    rrect(ctx, -430, -95, 860, 190, 30)
-    paint(ctx, '#111111', lw=0)
-    text(ctx, '$35,000,000', 0, -18, 112, '#7CFC8A', lw=12)
-    text(ctx, 'FROM THE U.S. NAVY', 0, 62, 40, '#ffffff')
+    ctx.translate(x, y)
+    ctx.rotate(sw)
+    ctx.move_to(0, 0)
+    ctx.line_to(0, 90 * s)
+    paint(ctx, None, stroke='#ffffff', lw=6)
+    ctx.translate(0, 90 * s)
+    ctx.scale(s, s)
+    ctx.move_to(-300, 60)
+    ctx.line_to(-210, 0)
+    ctx.line_to(300, 0)
+    ctx.line_to(300, 200)
+    ctx.line_to(-210, 200)
+    ctx.line_to(-300, 140)
+    ctx.close_path()
+    paint(ctx, '#fff3bf', lw=9)
+    ctx.arc(-230, 100, 20, 0, 2 * math.pi)
+    paint(ctx, '#7b2ff7', lw=5)
+    text(ctx, label, 45, 100, 74, '#1f7a2e')
+    if sold > 0:
+        stamp(ctx, 'SOLD', 200, -10, sold, col='#e02424', size=72, rot=0.18)
     ctx.restore()
-    # Leonard rises in front with a steak
-    st = 0.25
-    p = back_out(min(1, max(0, lt - st) / 0.5))
-    leonard(ctx, 300, 1980 - 280 * p, 1.05, t, pose='give', give_side=1, mouth='grin', brow='sly', look=(1, 0))
-    if t > W_at('steak') - 0.1:
-        k2 = pop(t - W_at('steak') + 0.1, 0.3)
-        steak(ctx, 760, 1180, 0.75 * k2, rot=-0.08, sizzle=t)
-    if t > W_at('Navy...'):
-        stamp(ctx, 'BOUGHT', 760, 760, t - W_at('Navy...'), col='#e02424', size=96, rot=0.1)
+
+
+@shot(0.0, 2.8, z0=1.08, z1=1.0, pan=(0, -15), punch=False)
+def s_hook(ctx, t, lt):
+    # frame 1 = the shocking thing: a U.S. Navy warship with a price tag, being paid off
+    set_harbor(ctx, t)
+    warship(ctx, 560, 1230, 1.0, t, label='U.S. NAVY')
+    hit = W_at('U.S.')
+    pulse = 1.0 + (0.18 * (1 - ease((t - hit) / 0.3)) if t > hit else 0)
+    price_tag(ctx, 540, 640, 1.0 * pulse, t, sold=(t - hit) if t > hit else 0.0)
+    # headline from frame 1, matching the spoken line
+    rrect(ctx, 90, 250, 900, 230, 30)
+    paint(ctx, '#111111', lw=0)
+    text(ctx, 'HE BOUGHT', 540, 315, 92, '#ffffff')
+    text(ctx, 'THE U.S. NAVY', 540, 415, 92, '#ffd23f')
+    # payoff already happening: Leonard hands cash to an officer
+    leonard(ctx, 290, 1720, 1.0, t, pose='give', give_side=1, mouth='grin', brow='sly', look=(1, 0))
+    char(ctx, 800, 1720, 1.0, t, pose='give', give_side=-1, mouth='grin', brow='up', look=(-1, 0), **OFFICER)
+    for i in range(3):
+        cash(ctx, 545 + math.sin(t * 6 + i) * 25, 1330 - i * 22 + math.sin(t * 9 + i) * 8, 0.9,
+             rot=-0.2 + i * 0.15 + math.sin(t * 5) * 0.1)
+
+
+@shot(2.8, 4.95, z0=1.25, z1=1.0, pan=(0, 20))
+def s_steak(ctx, t, lt):
+    # second jolt = biggest moment of the opening: giant steak slams down, cash pours
+    set_dining(ctx, t)
+    money_rain(ctx, t, 30, 9, t0=2.8, speed=900)
+    st = W_at('steak')
+    if t > st - 0.15:
+        p = min(1, (t - st + 0.15) / 0.15)
+        y = -500 + (1150 + 500) * p
+        sq = 1.0 + (0.12 * (1 - ease((t - st) / 0.25)) if t > st else 0)
+        ctx.save()
+        ctx.translate(540, y)
+        ctx.scale(sq, 2 - sq)
+        steak(ctx, 0, 0, 2.0, rot=-0.05, sizzle=t)
+        ctx.restore()
+    for xx, sd in ((170, 1), (910, -1)):
+        char(ctx, xx, 1760, 0.95, t, pose='up', mouth='grin', brow='up', look=(sd, 0), **OFFICER)
+    if t > W_at('dinners.'):
+        stamp(ctx, 'STEAK DINNERS', 540, 470, t - W_at('dinners.'), col='#e02424', size=100, rot=-0.07)
+    else:
+        text(ctx, 'FOR NAVY OFFICERS', 540, 470, 70, '#ffd23f', lw=12)
 
 
 @shot(4.95, 7.6, z0=1.0, z1=1.14)
@@ -856,31 +900,18 @@ def draw_captions(ctx, t):
 
 
 def draw_badge(ctx, t):
-    if t < 2.6:
-        k = back_out(min(1, t / 0.3))
-        ctx.save()
-        ctx.translate(540, 230)
-        ctx.scale(k, k)
-        rrect(ctx, -330, -62, 660, 124, 30)
-        paint(ctx, '#111111', lw=0)
-        rrect(ctx, -290, -32, 90, 64, 8)
-        paint(ctx, '#f2c94c', lw=4)
-        rrect(ctx, -290, -42, 40, 20, 6)
-        paint(ctx, '#f2c94c', lw=4)
-        text(ctx, 'CASE FILE #006', 40, 0, 64, '#ffffff')
-        ctx.restore()
-    else:
-        ctx.save()
-        rrect(ctx, 40, 120, 300, 64, 18)
-        ctx.set_source_rgba(0, 0, 0, 0.55)
-        ctx.fill()
-        rrect(ctx, 58, 136, 44, 32, 5)
-        paint(ctx, '#f2c94c', lw=3)
-        text(ctx, 'CASE FILE #006', 215, 152, 32, '#ffffff', align='center')
-        ctx.restore()
+    # small corner chip only: it must not compete with the hook
+    ctx.save()
+    rrect(ctx, 40, 120, 300, 64, 18)
+    ctx.set_source_rgba(0, 0, 0, 0.55)
+    ctx.fill()
+    rrect(ctx, 58, 136, 44, 32, 5)
+    paint(ctx, '#f2c94c', lw=3)
+    text(ctx, 'CASE FILE #006', 215, 152, 32, '#ffffff', align='center')
+    ctx.restore()
 
 
-COVER_T = D - 0.15
+COVER_T = D - 0.6   # long cover so the IG/TikTok thumbnail offset can't land on the tease card
 
 
 def draw_cover(ctx):
@@ -959,7 +990,7 @@ def frame(t):
     return surf
 
 
-HITS = [W_at('Navy...'), W_at('Fat'), W_at('schedules.'), W_at('padded'), W_at('Thirty-five'), W_at('Busted'),
+HITS = [W_at('U.S.'), W_at('steak'), W_at('Navy...'), W_at('Fat'), W_at('schedules.'), W_at('padded'), W_at('Thirty-five'), W_at('Busted'),
         W_at('cut') + 0.15, W_at('Caught'), W_at('prisoner'), W_at('Fifteen')]
 
 
