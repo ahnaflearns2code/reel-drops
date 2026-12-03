@@ -6,7 +6,7 @@ How each daily Case Files reel is made (worked example: `ep04/`, McDonald's Mono
 2. **Narration** in ElevenLabs: create a flow, `creative_generate_speech` with model `eleven_v4`,
    voice `nPczCjzI2devNBz1zQrb` (Brian), `generations_count: 1`, audio tags like `[dramatically]`.
    Estimate first (`estimate_only`), then run the node that the estimate created.
-3. **Word timings**: `creative_transcribe_audio` (`eleven_scribe_v1`, connect_from the TTS node), then
+3. **Word timings**: the eleven_v4 speech result in `creative_get_flow_run_status` already includes `words` with start/end (since #006); save those (drop `[tag]` words) and skip transcription. Fallback only if missing: `creative_transcribe_audio` (`eleven_scribe_v1`, connect_from the TTS node), then
    `creative_get_flow_run_status` returns `words` with start/end. Save as `words.json` (drop `[tag]` words).
    The workspace cannot download from elevenlabsusercontent.com, so the voice never comes into the workspace.
 4. **Animate** with pycairo (`pip install --break-system-packages pycairo`): copy `ep04/episode.py`,

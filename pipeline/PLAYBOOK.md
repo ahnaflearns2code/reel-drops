@@ -11,7 +11,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 - Free Buffer plan: 3 channels max (all used), 10 scheduled posts at a time.
 
 ## ElevenLabs credits
-- Plan from Dec 2026: Starter (paid), ~32,700 credits/month, resets ~Jan 1 2027, as a 1-month test. Paid tier = no "Voice: elevenlabs.io" credit in captions. Budget about 1,000 credits per reel (narration ~750 + transcription ~275); exports are free. One take per reel; retake only if the read is clearly broken.
+- Plan from Dec 2026: Starter (paid), ~32,700 credits/month, resets ~Jan 1 2027, as a 1-month test. Paid tier = no "Voice: elevenlabs.io" credit in captions. Budget about 700 credits per reel (narration ~650-750); exports are free. Since #006: eleven_v4 speech generation returns per-word timings in creative_get_flow_run_status (`words`), so the separate transcription step (~275 credits) is skipped. One take per reel; retake only if the read is clearly broken.
 - If fewer than 1,200 credits remain, do not start a reel: notify Ahnaf instead.
 
 ## Posting
@@ -32,6 +32,7 @@ Account: Case Files (Instagram, TikTok, YouTube), posted via Buffer, org "My org
 ## Story rules
 - One real case per reel. A lesser-known case beats an overused one (Ponzi, Madoff and Lustig are crowded). Never repeat a case already in the Results log.
 - Hook in the first second: a weird fact + a famous name or company + a dollar figure on screen. No intro, no logo.
+  - Check the still at t=0.5s before rendering: it must show an exact dollar number AND the famous name/company. #005 missed this (no number until 5.5s) and had the worst retention so far (31%).
 - "📁 Case File #NNN" on screen in the first second.
 - Last ~2s before the cover frame: the next-file tease line (see Engagement & growth strategy).
 - Full arc: scheme → how it fooled everyone → collapse/arrest → sentence → twist.
@@ -73,8 +74,8 @@ Ahnaf's part (Buffer can't do these)
 
 ## Next up queue
 (Today's run fills tomorrow's case here; tomorrow's run makes it and adds the next one.)
-- 2026-12-03 (#006), PROMISED ON SCREEN in #005's tease ("NEXT FILE: The man who bought the U.S. Navy... then cut off his ankle monitor"): "Fat Leonard" (Leonard Glenn Francis, Glenn Defense Marine Asia). Overbilled the US Navy tens of millions (~$35M) while bribing officers with cash, luxury hotels, dinners; cut off his ankle monitor in San Diego in Sept 2022 weeks before sentencing; caught in Venezuela; sent back in the Dec 2023 US–Venezuela prisoner swap; sentenced Nov 2024 to 15 years. Fact-check every figure (NPR 2023-12-20, NBC/CBS/PBS 2024 sentencing). Keep it to money/bribery; leave out the sex-party details.
-- Backup (#007): Wells Fargo fake accounts (bank villain; millions of accounts opened without customers' consent; $3B settlement in 2020). Fact-check before use.
+- 2026-12-04 (#007), PROMISED ON SCREEN in #006's tease ("NEXT FILE: The bank that opened millions of accounts... nobody asked for"): Wells Fargo fake accounts. Employees under sales quotas opened millions of accounts without customers' consent (2002–2016); Feb 2020 DOJ/SEC $3B settlement; CEO John Stumpf later fined $17.5M by the OCC and banned from banking. Fact-check every figure (DOJ press release 2020-02-21, SEC 2020-38, NPR/CNBC). Bank villain + "check your own accounts" save trigger.
+- Backup (#008): pick a fresh lesser-known case with a famous brand and a payback twist; fact-check before use.
 
 ## Animation standards
 - Style: detailed big-head cartoon characters with detailed backgrounds.
@@ -94,7 +95,7 @@ Ahnaf's part (Buffer can't do these)
   - Soften the music bed before mixing: low-pass around 6–8 kHz, cut 2–5 kHz by ~3–4 dB, add light room reverb. No hard-clipped or limiter-pumped music.
   - Keep it quiet: music about 18–22 dB under the voice while narration plays, rising only in gaps. No music stinger louder than the voice.
   - Reusable track (from #005): ElevenLabs Music v2.5, 45.0s acoustic noir-jazz (felt piano, pizzicato strings, upright bass, brushes, fade-out in the last 3s), made in flow n0i3hpHDva5yp4H8inzS (music node d37QJTR9vDjZlf0RFrqt, generation Mdz6HzHgOnSB8G7H44wj), softened by an Audio Effects node (small_room, distance 0.35, free; node nm1HNBnNUDY0if4l7U2K, generation enNq96PXZY7Y9VDaTrRx, 45.67s). Reuse it in each new flow (creative_add_flow_asset_node with the softened generation id) instead of paying ~700 credits for new music every day.
-  - The composition has no trim: its length = the longest track. So the music must never be longer than the video. Build each reel to at least 45.0s (Test 1 reels: exactly 45.0s, padding the tease/cover). A 55s track made on 2026-12-02 (generation zbQosmSvoTh0cydtz7xk) stretched the #005 export to 55.7s and was dropped; don't use it.
+  - The composition has no trim: its length = the longest track. So the music must never be longer than the video. The softened track is 45.67s, so build each reel to at least 45.7s (Test 1 reels: exactly 45.7s, padding the tease/cover; a 45.0s video would leave 0.67s of music after the cover frame and break thumbnailOffset). A 55s track made on 2026-12-02 (generation zbQosmSvoTh0cydtz7xk) stretched the #005 export to 55.7s and was dropped; don't use it.
   - Mixing: the workspace can't download ElevenLabs audio, so the music can't be EQ'd or ducked in code. Put it as a third composition track (fade_in 0.5, fade_out 1.5) at volume ~0.12 (about −18 dB) under voice 1.0 and the SFX bed 0.85.
 - Sound effects: prefer natural, recorded-sounding effects (paper, footsteps, typewriter, gavel, cash register, crowd murmur, room tone) over synthetic whooshes/risers/booms. Keep risers and hits soft and short, a few per reel, not on every cut. From #005 the code SFX bed is low-passed at 7.5 kHz, peaks ~−9 dBFS, booms/risers/buzzers/sirens cut to ~35–40% and low-passed, whooshes only on the 4 biggest beat changes (see ep05/sound.py).
 - No dead silence. Mix clean: voice always clearly on top.
@@ -118,7 +119,8 @@ Ahnaf's part (Buffer can't do these)
 - Log every test in the Experiment log below: start date, variable, version A vs B, the 3 reels, result, decision.
 
 ## Experiment log
-- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s; IG 49%/56% watched). Test: 40–45s. Reel 1 of 3 = #005 at 48.9s (overshot: 106-word script read at 47.2s). Reels 2–3 (#006, #007): 85–90 words, final video exactly 45.0s (also needed so the reusable 45s music track fits). Decide after 3 reels.
+- Test 1 (from 2026-12-02): reel length. Baseline: #003/#004 (~53–62s; IG 49%/56% watched). Test: 40–45s. Reel 1 of 3 = #005 at 48.9s (overshot: 106-word script read at 47.2s). Reels 2–3 (#006, #007): 85–90 words, final video exactly 45.7s (the reusable music track is 45.67s). Decide after 3 reels.
+  - #006 (2026-12-03): 90 words read at 43.76s; video 45.7s. On target.
   - Note: #005 also adds the next-file tease, GUESS THE AMOUNT flash and narrator opinion line for the first time. These are standing engagement rules, not test variables, but they overlap Test 1, so judge Test 1 on % watched only and read shares/saves/comments separately.
 - Note 2026-12-02: the softer, real-instrument music change (Sound standards) is a quality fix requested by Ahnaf, not a test; it applies from #005 alongside Test 1.
 
@@ -140,7 +142,12 @@ Ahnaf's part (Buffer can't do these)
   - update 2026-12-02 run (IG ~18h old at metrics refresh): 1,546 views · reach 995 · views/reach 1.55 · avg 29.9s of 53s = 56% · 20 likes · 0 comments · 0 shares · 0 saves · 525 min watched. vs #003 (same age-ish): views +32%, % watched +7 pts (49→56), likes 2x, replays up (1.34→1.55). Different: 53s vs 62s, designed cover frame, 7:30 PM post time vs ~12:10 AM, debate-question caption. Verdict: best so far on IG; shorter + prime-time posting likely helped watch %. Debate question did NOT produce comments (0); engagement levers still not firing.
   - TikTok: 10 views · avg 18.2s of 53s = 34% · 0 likes (new account, no distribution yet). YouTube: 0 views reported, but Buffer last refreshed YouTube metrics 2 min after posting, so treat as unknown.
 - 2026-12-02 · #005 Wendy's chili finger (Anna Ayala, 2005) · scheduled 7:30 PM on IG + TikTok + YouTube Short (Buffer posts 6b10a34b37ad1221ca0ccdb0, 6b10a34d31d76fbe66a7e065, 6b10a34f31d76fbe66a7e167; export link expires 9:00 PM) · hook "She found a finger in her Wendy's chili" · 48.9s (Test 1 reel 1, overshot 45s target) · first reel with acoustic ElevenLabs music (45s noir-jazz at 0.12, fades before the twist) + softened SFX bed, next-file tease (Fat Leonard), GUESS THE AMOUNT flash before $21M, narrator opinion ("Nine years feels cheap"), twist in last 5s ($50 debt), fast-food share trigger, "catch" detail left in caption · stats pending (judge in 2026-12-04 run)
+  - update 2026-12-03 run (IG ~18h old, Buffer metrics 13:45 Toronto): 138 views · reach 109 · views/reach 1.27 · avg 15.0s of 48.9s = 31% · 0 likes · 0 comments · 0 shares · 0 saves · 28 min watched. vs #004 at the same age: views −91%, % watched −25 pts (56→31), avg watch time halved (29.8s→15.0s). Worst Case Files reel since #002. IG barely distributed it (reach 109 vs 996), which follows from viewers leaving in the first ~15s. What was different: (1) the hook had NO dollar figure on screen in the first second (first $ at 5.5s, "$ MILLIONS" without a number) and opened on a gross-out image (finger in chili) — this breaks the standing hook rule; (2) new acoustic music bed; (3) 48.9s length (Test 1 reel 1); (4) engagement features (GUESS flash, opinion line, tease). Verdict: one reel is mostly luck, but the hook-rule miss is the most likely cause; #006 restores "$35,000,000 + U.S. NAVY" on screen from frame 1. Test 1 reel 1 is confounded by the hook; judge Test 1 on #006/#007.
+  - TikTok: 4 views · avg 4.2s = 9% · 0 likes. YouTube: Buffer metrics stale (refreshed 3 min after posting); unknown.
+- 2026-12-03 · #006 Fat Leonard (Leonard Francis / Glenn Defense Marine Asia) · scheduled 7:30 PM on IG + TikTok + YouTube Short · hook "This man bought the U.S. Navy... with steak dinners" with "$35,000,000 FROM THE U.S. NAVY" on screen from frame 1 · 45.7s (Test 1 reel 2; 90 words → 43.8s VO) · same acoustic music at 0.12 + soft SFX bed, GUESS THE TOTAL flash before $35M, opinion line ("Fifteen years. Honestly? A bargain."), prisoner-swap twist in last 5s, next-file tease (Wells Fargo), unanswered caption detail (who the U.S. gave up in the swap) · stats pending (judge in 2026-12-04/05 runs)
 
 ## Running averages (Instagram, Case Files reels)
 - After #003 (3 reels): views 463 · % watched 40% (36/36/50) · shares+saves per 1k reach 0. TikTok and YouTube start with #004.
 - After #004 (4 reels, latest Buffer numbers 2026-12-02): views 759 (178/137/1,175/1,546) · % watched 44% (36/35/49/56) · likes per 1k reach 10.8 (#003 11.5, #004 20.1) · shares+saves per 1k reach 0 · comments per 1k reach 0.3. TikTok (#004 only): 10 views, 34%. YouTube: no reliable data yet.
+- After #005 (5 reels, Buffer numbers 2026-12-03): views 635 (178/137/1,175/1,549/138) · % watched 41% (36/34/49/56/31) · likes per 1k reach: #003 11.5, #004 20.1, #005 0 · shares+saves per 1k reach 0 on every reel · comments per 1k reach ~0.2. TikTok (#004/#005): 14 and 4 views, 29% and 9% watched. YouTube: no reliable data (Buffer refreshes YouTube metrics only right after posting).
+- Safety-stop watch: #005 is below average on both % watched and views. If #006 and #007 are also both below, the 2026-12-05 run must pause and message Ahnaf instead of posting.
