@@ -1,4 +1,4 @@
-"""Case Files #007 - $2.5B of Nvidia-chip servers, a hair dryer, and Jensen Huang's 'no evidence'.
+"""Case Files #007 v2 (simpler re-cut, 2026-12-04 ~11 PM) - $2.5B of Nvidia-chip servers, a hair dryer, and Jensen Huang's 'no evidence'.
 Renders video (no audio). Legal: Huang/Nvidia are not accused of anything; the men are charged
 (one pleaded guilty, the co-founder pleaded not guilty). Jensen gets the 'mad aura' treatment."""
 import json, math, random, sys, os, subprocess
@@ -7,15 +7,15 @@ import cairo
 from toon import *
 
 FPS = 30
-VO_END = 37.2
-TEASE_A = 37.4
-D = 40.0          # music is trimmed to 40.0s in the ElevenLabs flow, so the cover is the true last frame
+VO_END = 40.35
+TEASE_A = 40.45
+D = 42.6          # music is trimmed to 42.6s in the ElevenLabs flow, so the cover is the true last frame
 WORDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'words.json')))
 
-KEY = {'billion', 'Nvidia', 'chips.', 'hair', 'dryer.', 'dryer', 'Jensen', 'Huang', 'evidence', 'diversion."',
-       'prosecutors', 'charged', 'Super', 'Micro', 'co-founder', 'China,', 'front', 'company.', 'U.S.',
-       'auditors', 'thousands', 'dummy', 'servers...', 'swap', 'serial', 'stickers.', 'scandal.', 'senators',
-       'serious', 'questions...', "Jensen's", '"no', 'evidence."', 'friend', 'AI.', 'Two', 'point', 'five'}
+KEY = {'billion', 'Nvidia', 'chips.', 'hair', 'dryer.', 'dryer', 'America\'s', 'AI', 'China', 'banned.',
+       'Prosecutors', 'Super', 'Micro', 'co-founder', 'sneak', 'servers.', 'auditors', 'thousands', 'fake',
+       'servers...', 'move', 'serial', 'stickers', 'fakes.', 'three', 'charged.', 'guilty.', 'scandal.',
+       "Nvidia's", 'CEO', '"no', 'evidence"', 'diverted.', 'friend', 'AI.', 'Two', 'point', 'five'}
 
 
 class Shot:
@@ -356,141 +356,6 @@ def quote_card(ctx, x, y, k, lines, who='JENSEN HUANG, NVIDIA CEO'):
     text(ctx, '- ' + who, 0, 115, 32, '#9fe8a3', lw=0)
     ctx.restore()
 
-
-# ---------------------------------------------------------------- shots
-@shot(0.0, 1.05, z0=1.06, z1=1.14, pan=(0, -10), punch=False)
-def s_breakin(ctx, t, lt):
-    warehouse(ctx, t)
-    # sweeping flashlight: it feels like a break-in
-    flashlight(ctx, t, 980, 120, 1.9 + math.sin(t * 5) * 0.35, a=0.3)
-    flashlight(ctx, t, 80, 240, 0.9 + math.sin(t * 4 + 1) * 0.3, a=0.18)
-    # servers being worked on, gloved hand + hair dryer already blowing (moving from frame 1)
-    for i in range(3):
-        server(ctx, 540, 1180 - i * 190, 1.25, t, serial=f'SN-44{71 + i}-H')
-    hair_dryer(ctx, 210 + math.sin(t * 7) * 18, 1080 + math.cos(t * 6) * 10, 1.1, t, rot=0.25)
-    glove(ctx, 170 + math.sin(t * 7) * 18, 1260, 1.0, rot=0.2)
-    glove(ctx, 760, 1110 + math.sin(t * 9) * 8, 0.9, rot=-0.5)
-    hook_text(ctx, [('$2.5 BILLION', '#7CFC8A', 120), ('OF NVIDIA CHIPS...', '#ffffff', 84)], 360)
-    v = int(1_200_000_000 + 1_300_000_000 * ease(clamp(t / 2.6)))
-    counter(ctx, 540, 640, v, size=86)
-
-
-@shot(1.05, 2.92, z0=1.28, z1=1.05, pan=(0, 15))
-def s_sticker(ctx, t, lt):
-    warehouse(ctx, t)
-    glow(ctx, 540, 1000, 600, '#ffd9a0', 0.2)
-    server(ctx, 540, 1060, 1.9, t, serial='SN-4471-H', sticker=False)
-    # the serial sticker peeling up under the hot air
-    peel = clamp((lt - 0.2) / 1.2)
-    ctx.save()
-    ctx.translate(540 + 0 * 1.9 + 70 * 1.9, 1060 + 40 * 1.9)
-    ctx.rotate(-0.6 * peel)
-    ctx.translate(-70 * 1.9 * (1 - peel * 0.4), -120 * peel)
-    rrect(ctx, -133, -50, 266, 100, 10)
-    paint(ctx, '#f4f1e8', lw=4)
-    text(ctx, 'SN-4471-H', 0, 0, 40, '#1d1d2b', lw=0)
-    ctx.restore()
-    hair_dryer(ctx, 120 + math.sin(t * 8) * 12, 1010, 1.25, t, rot=0.15)
-    glove(ctx, 830, 1000 - 120 * peel, 1.1, rot=-0.3)
-    hook_text(ctx, [('$2.5 BILLION', '#7CFC8A', 120), ('OF NVIDIA CHIPS...', '#ffffff', 84)], 360)
-    v = int(1_200_000_000 + 1_300_000_000 * ease(clamp(t / 2.6)))
-    counter(ctx, 540, 640, v, size=86)
-    if t > W_at('chips.'):
-        stamp(ctx, 'GONE', 800, 780, t - W_at('chips.'), col='#e02424', size=110, rot=0.12)
-
-
-@shot(2.92, 4.5, z0=1.35, z1=1.05)
-def s_dryer_hero(ctx, t, lt):
-    # screenshot moment: one tiny hair dryer vs a mountain of servers
-    vgrad(ctx, 0, 0, W, H, '#14060f', '#3a0d24')
-    for i in range(18):
-        a = i / 18 * 2 * math.pi + lt * 0.4
-        ctx.move_to(540, 900)
-        ctx.line_to(540 + math.cos(a) * 1500, 900 + math.sin(a) * 1500)
-        ctx.line_to(540 + math.cos(a + 0.12) * 1500, 900 + math.sin(a + 0.12) * 1500)
-        ctx.close_path()
-        ctx.set_source_rgba(1, 0.4, 0.7, 0.07)
-        ctx.fill()
-    for r_ in range(6):
-        for c in range(4 - (r_ % 2)):
-            server(ctx, 150 + c * 260 + (r_ % 2) * 130, 1820 - r_ * 95, 0.48, t, label=False, sticker=False)
-    k = pop(lt, 0.25)
-    glow(ctx, 540, 820, 380, '#ff7ab8', 0.5)
-    ctx.save()
-    ctx.translate(540, 900)
-    ctx.scale(k, k)
-    hair_dryer(ctx, -80, 0, 1.55, t, rot=-0.12)
-    ctx.restore()
-    if t > W_at('One') - 0.05:
-        map_card(ctx, 'ONE HAIR DRYER', 540, 330, 96, '#ffffff', '#c2185b', pop(t - W_at('One') + 0.05, 0.2))
-
-
-@shot(4.5, 6.75, z0=1.0, z1=1.12, pan=(0, -25))
-def s_jensen_walk(ctx, t, lt):
-    stage(ctx, t)
-    # slow-motion walk-in from the dark, low angle
-    p = ease(clamp(lt / 1.9))
-    x = 1300 - 760 * p
-    jensen(ctx, x, 1820, 1.55, t * 0.4, look=(-1, 0), mouth='smile', rim=0.6 + 0.4 * p)
-    if lt > 0.35:
-        map_card(ctx, 'JENSEN HUANG', 540, 1310, 74, '#76ff7a', '#04140a', pop(lt - 0.35, 0.25))
-        map_card(ctx, 'NVIDIA CEO', 540, 1410, 50, '#000000', '#ffffff', pop(lt - 0.5, 0.25))
-
-
-@shot(6.75, 9.95, z0=1.16, z1=1.0, pan=(0, 15))
-def s_jensen_quote(ctx, t, lt):
-    stage(ctx, t, 1.2)
-    turn = clamp(lt / 0.5)
-    jensen(ctx, 540, 1980, 1.85, t * 0.4, look=(-1 + turn, 0.2 * turn), mouth='smirk', rim=1.0)
-    quote_card(ctx, 540, 470, pop(lt - 0.05, 0.25), ["There's no evidence", 'of any AI chip diversion.'])
-    if t > W_at('evidence'):
-        e = t - W_at('evidence')
-        k = pop(e, 0.18)
-        ctx.save()
-        ctx.translate(540, 760)
-        ctx.rotate(-0.05)
-        ctx.scale(k * (1 + 0.6 * max(0, 1 - e / 0.18)), k * (1 + 0.6 * max(0, 1 - e / 0.18)))
-        glow(ctx, 0, 0, 320, '#76ff7a', 0.45)
-        text(ctx, 'NO EVIDENCE', 0, 0, 120, '#ffffff', lw=14, stroke='#062b0d')
-        ctx.restore()
-
-
-@shot(9.95, 12.2, z0=1.0, z1=1.12, pan=(0, -15))
-def s_charged(ctx, t, lt):
-    set_dark(ctx, '#0b1020', '#1d2748')
-    # courthouse columns
-    ctx.move_to(140, 520)
-    ctx.line_to(540, 300)
-    ctx.line_to(940, 520)
-    ctx.close_path()
-    paint(ctx, '#d9d4c7', lw=8)
-    for i in range(6):
-        rrect(ctx, 170 + i * 140, 540, 60, 620, 8)
-        paint(ctx, '#e8e3d6', lw=6)
-    rrect(ctx, 120, 1160, 840, 60, 6)
-    paint(ctx, '#c9c3b4', lw=6)
-    text(ctx, 'U.S. DISTRICT COURT', 540, 450, 34, '#2b2b33', lw=0)
-    # indictment slaps down
-    p = ease(clamp(lt / 0.35))
-    ctx.save()
-    ctx.translate(540, 1050 + (1 - p) * -900)
-    ctx.rotate(-0.06)
-    rrect(ctx, -330, -300, 660, 600, 14)
-    paint(ctx, '#fbfaf5', lw=7)
-    text(ctx, 'INDICTMENT', 0, -230, 64, '#1d1d2b', lw=0)
-    text(ctx, 'UNITED STATES v. LIAW et al.', 0, -150, 34, '#444444', lw=0)
-    for i in range(7):
-        rrect(ctx, -270, -90 + i * 50, 540 - (i % 3) * 90, 16, 8)
-        ctx.set_source_rgba(0.1, 0.1, 0.15, 0.3)
-        ctx.fill()
-    ctx.restore()
-    if t > W_at('charged'):
-        stamp(ctx, 'CHARGED', 540, 1050, t - W_at('charged'), col='#e02424', size=130, rot=-0.12)
-    if t > W_at('Super'):
-        map_card(ctx, 'SUPER MICRO CO-FOUNDER', 540, 1330, 56, '#ffd23f', '#111111', pop(t - W_at('Super'), 0.25))
-    map_card(ctx, 'MARCH 2026', 540, 230, 48, '#111111', '#ffd23f', pop(lt - 0.2, 0.25))
-
-
 def world(ctx, t):
     vgrad(ctx, 0, 0, W, H, '#0e2a47', '#0a1a2e')
     for i in range(12):
@@ -523,57 +388,223 @@ def world(ctx, t):
     text(ctx, 'TAIWAN', 930, 1230, 40, '#ffffff', lw=6)
     text(ctx, 'SOUTHEAST ASIA', 640, 1700, 54, '#ffffff', lw=8)
 
+# ---------------------------------------------------------------- shots (v2: simpler, chronological story)
+def chip(ctx, x, y, s, a=1.0):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    for k in range(4):
+        for sx in (-1, 1):
+            ctx.rectangle(sx * 52 - (6 if sx > 0 else 6) + (0 if sx > 0 else 0), -36 + k * 22, 12, 8)
+    ctx.set_source_rgba(0.75, 0.75, 0.6, a)
+    ctx.fill()
+    rrect(ctx, -46, -46, 92, 92, 10)
+    ctx.set_source_rgba(0.12, 0.45, 0.16, a)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(0.05, 0.05, 0.05, a)
+    ctx.set_line_width(5)
+    ctx.stroke()
+    rrect(ctx, -24, -24, 48, 48, 6)
+    ctx.set_source_rgba(0.46, 1, 0.48, a)
+    ctx.fill()
+    ctx.restore()
 
-@shot(12.2, 17.2, z0=1.0, z1=1.1, pan=(0, -20))
-def s_route(ctx, t, lt):
+
+WALL_X = 720
+
+
+def wall(ctx, t, t_drop):
+    p = ease(clamp((t - t_drop) / 0.22))
+    if p <= 0:
+        return
+    y0 = 260 - (1 - p) * 1100
+    ctx.save()
+    rrect(ctx, WALL_X - 45, y0, 90, 980, 14)
+    ctx.clip_preserve()
+    paint(ctx, '#e02424', lw=0)
+    for i in range(14):
+        ctx.move_to(WALL_X - 60, y0 + i * 80)
+        ctx.line_to(WALL_X + 60, y0 + i * 80 + 60)
+        ctx.set_source_rgba(1, 1, 1, 0.85)
+        ctx.set_line_width(22)
+        ctx.stroke()
+    ctx.restore()
+    rrect(ctx, WALL_X - 45, y0, 90, 980, 14)
+    paint(ctx, None, stroke='#111111', lw=6)
+
+
+@shot(0.0, 1.1, z0=1.06, z1=1.14, pan=(0, -10), punch=False)
+def s_breakin(ctx, t, lt):
+    warehouse(ctx, t)
+    flashlight(ctx, t, 980, 120, 1.9 + math.sin(t * 5) * 0.35, a=0.3)
+    flashlight(ctx, t, 80, 240, 0.9 + math.sin(t * 4 + 1) * 0.3, a=0.18)
+    for i in range(3):
+        server(ctx, 540, 1180 - i * 190, 1.25, t, serial=f'SN-44{71 + i}-H')
+    hair_dryer(ctx, 210 + math.sin(t * 7) * 18, 1080 + math.cos(t * 6) * 10, 1.1, t, rot=0.25)
+    glove(ctx, 170 + math.sin(t * 7) * 18, 1260, 1.0, rot=0.2)
+    glove(ctx, 760, 1110 + math.sin(t * 9) * 8, 0.9, rot=-0.5)
+    hook_text(ctx, [('$2.5 BILLION', '#7CFC8A', 120), ('OF NVIDIA CHIPS...', '#ffffff', 84)], 360)
+    v = int(1_200_000_000 + 1_300_000_000 * ease(clamp(t / 2.6)))
+    counter(ctx, 540, 640, v, size=86)
+
+
+@shot(1.1, 3.2, z0=1.28, z1=1.05, pan=(0, 15))
+def s_sticker(ctx, t, lt):
+    warehouse(ctx, t)
+    glow(ctx, 540, 1000, 600, '#ffd9a0', 0.2)
+    server(ctx, 540, 1060, 1.9, t, serial='SN-4471-H', sticker=False)
+    peel = clamp((lt - 0.2) / 1.2)
+    ctx.save()
+    ctx.translate(540 + 70 * 1.9, 1060 + 40 * 1.9)
+    ctx.rotate(-0.6 * peel)
+    ctx.translate(-70 * 1.9 * (1 - peel * 0.4), -120 * peel)
+    rrect(ctx, -133, -50, 266, 100, 10)
+    paint(ctx, '#f4f1e8', lw=4)
+    text(ctx, 'SN-4471-H', 0, 0, 40, '#1d1d2b', lw=0)
+    ctx.restore()
+    hair_dryer(ctx, 120 + math.sin(t * 8) * 12, 1010, 1.25, t, rot=0.15)
+    glove(ctx, 830, 1000 - 120 * peel, 1.1, rot=-0.3)
+    hook_text(ctx, [('$2.5 BILLION', '#7CFC8A', 120), ('OF NVIDIA CHIPS...', '#ffffff', 84)], 360)
+    v = int(1_200_000_000 + 1_300_000_000 * ease(clamp(t / 2.6)))
+    counter(ctx, 540, 640, v, size=86)
+    if t > W_at('chips.'):
+        stamp(ctx, 'GONE', 800, 780, t - W_at('chips.'), col='#e02424', size=110, rot=0.12)
+
+
+@shot(3.2, 5.1, z0=1.35, z1=1.05)
+def s_dryer_hero(ctx, t, lt):
+    vgrad(ctx, 0, 0, W, H, '#14060f', '#3a0d24')
+    for i in range(18):
+        a = i / 18 * 2 * math.pi + lt * 0.4
+        ctx.move_to(540, 900)
+        ctx.line_to(540 + math.cos(a) * 1500, 900 + math.sin(a) * 1500)
+        ctx.line_to(540 + math.cos(a + 0.12) * 1500, 900 + math.sin(a + 0.12) * 1500)
+        ctx.close_path()
+        ctx.set_source_rgba(1, 0.4, 0.7, 0.07)
+        ctx.fill()
+    for r_ in range(6):
+        for c in range(4 - (r_ % 2)):
+            server(ctx, 150 + c * 260 + (r_ % 2) * 130, 1820 - r_ * 95, 0.48, t, label=False, sticker=False)
+    k = pop(lt, 0.25)
+    glow(ctx, 540, 820, 380, '#ff7ab8', 0.5)
+    ctx.save()
+    ctx.translate(540, 900)
+    ctx.scale(k, k)
+    hair_dryer(ctx, -80, 0, 1.55, t, rot=-0.12)
+    ctx.restore()
+    map_card(ctx, 'ONE HAIR DRYER', 540, 420, 96, '#ffffff', '#c2185b', pop(t - W_at('One') + 0.05, 0.2))
+
+
+@shot(5.1, 8.95, z0=1.0, z1=1.1, pan=(0, -20))
+def s_ban(ctx, t, lt):
     world(ctx, t)
-    # US -> Taiwan -> 'front company' in SE Asia -> China
-    pts = [(1180, 1000), (930, 1130), (650, 1560), (430, 760)]
-    times = [12.3, 13.4, W_at('China,') - 0.3]
+    # America's top AI chips heading for China... a wall slams down
+    map_card(ctx, 'FROM U.S.', 900, 1060, 38, '#ffffff', '#111111', pop(lt - 0.05, 0.25))
+    t_wall = W_at('China') - 0.1
+    for i in range(6):
+        ph = clamp((t - 5.2 - i * 0.28) / 1.6)
+        if ph <= 0:
+            continue
+        x = 1150 - (1150 - 430) * ease(ph)
+        y = 900 - (900 - 700) * ease(ph)
+        if t > t_wall + 0.05 and x < WALL_X + 120:
+            x = WALL_X + 95 + (i % 3) * 70      # piled up against the wall
+            y = 820 + (i // 3) * 110 - (i % 3) * 20
+        chip(ctx, x, y, 0.9)
+    wall(ctx, t, t_wall)
+    map_card(ctx, "AMERICA'S TOP AI CHIPS", 540, 300, 62, '#7CFC8A', '#04140a', pop(t - W_at('America\'s'), 0.25))
+    if t > W_at('banned.'):
+        stamp(ctx, 'BANNED', 560, 1350, t - W_at('banned.'), col='#e02424', size=150, rot=-0.1)
+    text(ctx, 'U.S. EXPORT RULES', 540, 1830, 40, '#cfd8e6', lw=6)
+
+
+def courthouse(ctx):
+    set_dark(ctx, '#0b1020', '#1d2748')
+    ctx.move_to(140, 520)
+    ctx.line_to(540, 300)
+    ctx.line_to(940, 520)
+    ctx.close_path()
+    paint(ctx, '#d9d4c7', lw=8)
+    for i in range(6):
+        rrect(ctx, 170 + i * 140, 540, 60, 620, 8)
+        paint(ctx, '#e8e3d6', lw=6)
+    rrect(ctx, 120, 1160, 840, 60, 6)
+    paint(ctx, '#c9c3b4', lw=6)
+    text(ctx, 'U.S. DISTRICT COURT', 540, 450, 34, '#2b2b33', lw=0)
+
+
+def indictment(ctx, lt, y=1050):
+    p = ease(clamp(lt / 0.35))
+    ctx.save()
+    ctx.translate(540, y + (1 - p) * -900)
+    ctx.rotate(-0.06)
+    rrect(ctx, -330, -300, 660, 600, 14)
+    paint(ctx, '#fbfaf5', lw=7)
+    text(ctx, 'INDICTMENT', 0, -230, 64, '#1d1d2b', lw=0)
+    text(ctx, 'UNITED STATES v. LIAW et al.', 0, -150, 34, '#444444', lw=0)
+    for i in range(7):
+        rrect(ctx, -270, -90 + i * 50, 540 - (i % 3) * 90, 16, 8)
+        ctx.set_source_rgba(0.1, 0.1, 0.15, 0.3)
+        ctx.fill()
+    ctx.restore()
+
+
+@shot(8.95, 11.55, z0=1.0, z1=1.12, pan=(0, -15))
+def s_cofounder(ctx, t, lt):
+    courthouse(ctx)
+    indictment(ctx, lt)
+    map_card(ctx, 'PROSECUTORS SAY...', 540, 290, 52, '#111111', '#ffd23f', pop(lt - 0.1, 0.25))
+    if t > W_at('Super') - 0.05:
+        map_card(ctx, 'SUPER MICRO CO-FOUNDER', 540, 1330, 58, '#ffd23f', '#111111', pop(t - W_at('Super') + 0.05, 0.25))
+
+
+@shot(11.55, 14.85, z0=1.0, z1=1.1, pan=(0, -20))
+def s_sneak(ctx, t, lt):
+    world(ctx, t)
+    wall(ctx, t, -10)
+    # the detour: around the wall, through Southeast Asia, into China
+    pts = [(1150, 1000), (980, 1380), (650, 1560), (430, 760)]
+    times = [11.6, 12.1, 12.7]
     for i in range(3):
         a, b = pts[i], pts[i + 1]
-        p = ease(clamp((t - times[i]) / 0.9))
+        p = ease(clamp((t - times[i]) / 0.6))
         if p <= 0:
             continue
-        col = '#ffd23f' if i < 2 else '#ff3b3b'
         ctx.set_dash([26, 16])
         ctx.move_to(*a)
         ctx.line_to(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p)
-        ctx.set_source_rgba(*hx(col))
+        ctx.set_source_rgba(*hx('#ffd23f' if i < 2 else '#ff3b3b'))
         ctx.set_line_width(12)
         ctx.stroke()
         ctx.set_dash([])
-        bx = a[0] + (b[0] - a[0]) * p
-        by = a[1] + (b[1] - a[1]) * p
-        server(ctx, bx, by - 40, 0.32, t, label=False, sticker=False)
-    map_card(ctx, 'BUILT IN THE U.S.', 760, 880, 44, '#ffffff', '#111111', pop(lt - 0.15, 0.25))
-    if t > 13.6:
-        # fake order: a front company poses as the buyer
-        k = pop(t - 13.6, 0.25)
+        server(ctx, a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p - 40, 0.34, t, label=False, sticker=False)
+    if t > W_at('anyway,'):
+        stamp(ctx, 'SNUCK IN', 430, 470, t - W_at('anyway,'), col='#ff3b3b', size=110, rot=0.06)
+    if t > W_at('packed') - 0.05:
+        # cutaway: a server packed with glowing chips
+        k = pop(t - W_at('packed') + 0.05, 0.22)
         ctx.save()
-        ctx.translate(300, 1380)
-        ctx.rotate(-0.05)
+        ctx.translate(560, 1180)
         ctx.scale(k, k)
-        rrect(ctx, -230, -150, 460, 300, 16)
-        paint(ctx, '#fbfaf5', lw=6)
-        text(ctx, 'PURCHASE ORDER', 0, -95, 40, '#1d1d2b', lw=0)
-        text(ctx, 'BUYER: SE ASIA CO.', 0, -30, 32, '#444444', lw=0)
-        text(ctx, 'END USER: "US"', 0, 25, 32, '#444444', lw=0)
+        rrect(ctx, -330, -150, 660, 300, 20)
+        paint(ctx, '#2b2f3a', lw=8)
+        rrect(ctx, -300, -120, 600, 240, 12)
+        paint(ctx, '#0d1410', lw=4)
+        for r_ in range(2):
+            for c in range(5):
+                chip(ctx, -240 + c * 120, -55 + r_ * 110, 0.85)
+        glow(ctx, 0, 0, 330, '#76ff7a', 0.25)
         ctx.restore()
-        if t > W_at('front'):
-            stamp(ctx, 'FRONT', 300, 1440, t - W_at('front'), col='#e02424', size=90, rot=-0.15)
-    if t > W_at('China,'):
-        stamp(ctx, 'TO CHINA', 430, 470, t - W_at('China,'), col='#ff3b3b', size=110, rot=0.06)
+        map_card(ctx, 'PACKED INSIDE SERVERS', 560, 1430, 52, '#7CFC8A', '#04140a', k)
     text(ctx, 'ACCORDING TO PROSECUTORS', 540, 1830, 34, '#cfd8e6', lw=6)
 
 
-GUESS_A, GUESS_B = 18.95, W_at('thousands') - 0.02
+GUESS_A, GUESS_B = W_at('check.') + 0.1, W_at('Allegedly,') - 0.05
 
 
-@shot(17.2, GUESS_B, z0=1.0, z1=1.12)
+@shot(14.85, GUESS_B, z0=1.0, z1=1.12)
 def s_audit(ctx, t, lt):
     warehouse(ctx, t, dark=False)
-    # warehouse door rolls up, auditors with clipboards in the light
     p = ease(clamp(lt / 0.6))
     ctx.rectangle(240, 700, 600, 760 * p)
     ctx.set_source_rgba(1, 0.97, 0.85, 0.85)
@@ -583,7 +614,7 @@ def s_audit(ctx, t, lt):
         char(ctx, xx, 1460, 0.75, t, skin=['light', 'tan', 'brown'][i], shirt='#2b3a55', pants='#1c2333',
              detail='tie', tie_col='#7a1f2b', mouth='flat', brow='neutral', seed=11 + i, hair='short',
              hair_col='#2b2b2b', head_r=110)
-    map_card(ctx, 'U.S. EXPORT AUDIT', 540, 420, 70, '#ffd23f', '#111111', pop(lt - 0.1, 0.25))
+    map_card(ctx, 'THE AUDIT', 540, 420, 80, '#ffd23f', '#111111', pop(lt - 0.1, 0.25))
     if t > GUESS_A:
         k = pop(t - GUESS_A, 0.15)
         ctx.save()
@@ -595,10 +626,9 @@ def s_audit(ctx, t, lt):
         ctx.restore()
 
 
-@shot(GUESS_B, 21.9, z0=1.25, z1=1.0, pan=(0, 25))
+@shot(GUESS_B, W_at('and') - 0.05, z0=1.25, z1=1.0, pan=(0, 25))
 def s_dummies(ctx, t, lt):
     vgrad(ctx, 0, 0, W, H, '#2a2f3a', '#4a5160')
-    # endless rows of dummy servers (perspective)
     for row in range(9):
         sc = 0.25 + row * 0.1
         y = 700 + row * row * 14 + row * 40
@@ -606,41 +636,40 @@ def s_dummies(ctx, t, lt):
         for c in range(n):
             x = (c * 520 * sc + (row % 2) * 260 * sc) - 40
             server(ctx, x, y, sc, t, label=False, dummy=True, lit=False, sticker=row > 5)
-    # one dummy tips open: it's empty
-    tip = clamp((lt - 0.5) / 0.5)
+    tip = clamp((t - W_at('fake') + 0.1) / 0.5)
     ctx.save()
     ctx.translate(540, 1260)
     rrect(ctx, -270, -100, 540, 200, 14)
     paint(ctx, '#3a3d44', lw=7)
     rrect(ctx, -240, -75, 480, 150, 8)
     paint(ctx, '#111216', lw=4)
-    text(ctx, 'EMPTY', 0, 0, 60, '#ff6b6b', lw=0) if tip > 0.3 else None
+    if tip > 0.3:
+        text(ctx, 'EMPTY', 0, 0, 60, '#ff6b6b', lw=0)
     ctx.rotate(-1.2 * tip)
     rrect(ctx, -270, -110, 540, 30, 8)
     paint(ctx, '#4a4d55', lw=6)
     ctx.restore()
-    v = int(1000 + 2000 * ease(clamp(lt / 0.8)))
-    k = pop(lt, 0.25)
-    ctx.save()
-    ctx.translate(540, 420)
-    ctx.scale(k, k)
-    text(ctx, 'THOUSANDS', 0, -40, 130, '#ffd23f', lw=16)
-    text(ctx, 'OF DUMMY SERVERS', 0, 80, 70, '#ffffff', lw=12)
-    ctx.restore()
+    k = pop(t - W_at('thousands') + 0.1, 0.25)
+    if k > 0:
+        ctx.save()
+        ctx.translate(540, 420)
+        ctx.scale(k, k)
+        text(ctx, 'THOUSANDS', 0, -40, 130, '#ffd23f', lw=16)
+        text(ctx, 'OF FAKE SERVERS', 0, 80, 70, '#ffffff', lw=12)
+        ctx.restore()
     if t > W_at('servers...'):
         stamp(ctx, 'FAKE', 820, 1180, t - W_at('servers...'), col='#e02424', size=110, rot=0.14)
 
 
-@shot(21.9, 24.45, z0=1.0, z1=1.18, pan=(-20, 0))
+@shot(W_at('and') - 0.05, W_at('Now') - 0.15, z0=1.0, z1=1.18, pan=(-20, 0))
 def s_swap(ctx, t, lt):
     warehouse(ctx, t)
     glow(ctx, 540, 1000, 600, '#ffd9a0', 0.22)
     server(ctx, 300, 820, 1.0, t, sticker=False, serial='SN-4471-H')
-    text(ctx, 'REAL (GONE)', 300, 680, 40, '#7CFC8A', lw=8)
+    text(ctx, 'REAL', 300, 680, 44, '#7CFC8A', lw=8)
     server(ctx, 780, 1300, 1.0, t, dummy=True, lit=False, sticker=False)
-    text(ctx, 'DUMMY', 780, 1160, 40, '#ff6b6b', lw=8)
-    # sticker flies from the real server to the dummy, riding the hot air
-    p = ease(clamp((t - W_at('swap') + 0.2) / 0.9))
+    text(ctx, 'FAKE', 780, 1160, 44, '#ff6b6b', lw=8)
+    p = ease(clamp((t - W_at('move') + 0.2) / 1.0))
     sx = 370 + (850 - 370) * p
     sy = 860 + (1340 - 860) * p - math.sin(p * math.pi) * 260
     ctx.save()
@@ -651,10 +680,10 @@ def s_swap(ctx, t, lt):
     text(ctx, 'SN-4471-H', 0, 0, 20, '#1d1d2b', lw=0)
     ctx.restore()
     hair_dryer(ctx, 80 + 300 * p, 1000 + 120 * p, 0.95, t, rot=0.5)
-    if t > W_at('stickers.'):
-        stamp(ctx, 'SWAPPED', 540, 430, t - W_at('stickers.'), col='#e02424', size=120, rot=-0.08)
+    map_card(ctx, 'SERIAL STICKER', 540, 330, 56, '#ffffff', '#111111', pop(t - W_at('serial'), 0.25))
+    if t > W_at('fakes.'):
+        stamp(ctx, 'SWAPPED', 540, 520, t - W_at('fakes.'), col='#e02424', size=120, rot=-0.08)
     text(ctx, 'CAUGHT ON CAMERA, PROSECUTORS SAY', 540, 1700, 36, '#ffffff', lw=8)
-    # REC dot (surveillance feel)
     if int(t * 2) % 2 == 0:
         ctx.arc(820, 230, 16, 0, 2 * math.pi)
         ctx.set_source_rgba(*hx('#ff2d2d'))
@@ -662,10 +691,21 @@ def s_swap(ctx, t, lt):
     text(ctx, 'REC', 890, 230, 36, '#ffffff', lw=0)
 
 
-@shot(24.45, 28.6, z0=1.12, z1=1.0, pan=(0, 20))
+@shot(W_at('Now') - 0.15, W_at('Honestly?') - 0.25, z0=1.0, z1=1.12, pan=(0, -15))
+def s_charged(ctx, t, lt):
+    courthouse(ctx)
+    indictment(ctx, lt, y=980)
+    if t > W_at('charged.'):
+        stamp(ctx, 'CHARGED', 540, 980, t - W_at('charged.'), col='#e02424', size=130, rot=-0.12)
+    map_card(ctx, '3 MEN CHARGED', 540, 290, 60, '#111111', '#ffd23f', pop(t - W_at('three'), 0.25))
+    if t > W_at('One', 2) - 0.05:
+        map_card(ctx, '1 PLEADED GUILTY', 540, 1340, 64, '#ffd23f', '#111111', pop(t - W_at('One', 2) + 0.05, 0.25))
+        text(ctx, 'The co-founder pleaded not guilty.', 540, 1450, 36, '#ffffff', lw=8)
+
+
+@shot(W_at('Honestly?') - 0.25, W_at('And') - 0.1, z0=1.12, z1=1.0, pan=(0, 20))
 def s_rules(ctx, t, lt):
     vgrad(ctx, 0, 0, W, H, '#1a1030', '#3a1d5c')
-    # the export rulebook, pages flying off in a hair-dryer breeze
     ctx.save()
     ctx.translate(540, 1100)
     ctx.rotate(-0.05)
@@ -674,7 +714,7 @@ def s_rules(ctx, t, lt):
     rrect(ctx, -270, -350, 540, 700, 14)
     paint(ctx, '#f4efe2', lw=5)
     text(ctx, 'EXPORT', 0, -230, 84, '#1d1d2b', lw=0)
-    text(ctx, 'CONTROLS', 0, -140, 84, '#1d1d2b', lw=0)
+    text(ctx, 'RULES', 0, -140, 84, '#1d1d2b', lw=0)
     for i in range(6):
         rrect(ctx, -220, -40 + i * 50, 440 - (i % 2) * 80, 16, 8)
         ctx.set_source_rgba(0.1, 0.1, 0.15, 0.3)
@@ -692,72 +732,65 @@ def s_rules(ctx, t, lt):
         paint(ctx, '#fbfaf5', lw=4)
         ctx.restore()
     hair_dryer(ctx, 30, 1250, 0.9, t, rot=-0.35)
-    k = pop(lt - 0.05, 0.25)
-    map_card(ctx, 'OPINION', 540, 330, 60, '#ffffff', '#3a1d5c', k)
+    map_card(ctx, 'OPINION', 540, 330, 60, '#ffffff', '#3a1d5c', pop(lt - 0.05, 0.25))
     if t > W_at('scandal.'):
         stamp(ctx, 'THE REAL SCANDAL?', 540, 560, t - W_at('scandal.'), col='#e02424', size=86, rot=-0.06)
 
 
-@shot(28.6, 31.05, z0=1.0, z1=1.12, pan=(0, -20))
-def s_senate(ctx, t, lt):
-    vgrad(ctx, 0, 0, W, H, '#f28c5a', '#4a2c6e')
-    # capitol dome silhouette at dusk
-    ctx.save()
-    ctx.translate(540, 1500)
-    ctx.arc(0, -420, 230, math.pi, 2 * math.pi)
-    ctx.close_path()
-    paint(ctx, '#efe8dc', lw=7)
-    rrect(ctx, -20, -720, 40, 90, 10)
-    paint(ctx, '#efe8dc', lw=6)
-    rrect(ctx, -280, -420, 560, 120, 6)
-    paint(ctx, '#e3dccd', lw=6)
-    for i in range(9):
-        rrect(ctx, -250 + i * 60, -300, 26, 220, 6)
-        paint(ctx, '#efe8dc', lw=4)
-    rrect(ctx, -520, -90, 1040, 120, 6)
-    paint(ctx, '#e3dccd', lw=6)
-    ctx.restore()
-    # senate letter flies in
-    p = ease(clamp(lt / 0.5))
-    ctx.save()
-    ctx.translate(540 + (1 - p) * 900, 700)
-    ctx.rotate(0.06 * (1 - p) - 0.04)
-    rrect(ctx, -380, -260, 760, 520, 14)
-    paint(ctx, '#fbfaf5', lw=7)
-    text(ctx, 'UNITED STATES SENATE', 0, -190, 44, '#1d3557', lw=0)
-    text(ctx, 'To: Commerce Secretary', 0, -120, 34, '#444444', lw=0)
-    if t > W_at('serious'):
-        text(ctx, '"...raise serious questions..."', 0, 0, 44, '#b3262d', lw=0)
-    for i in range(3):
-        rrect(ctx, -300, 80 + i * 50, 600 - i * 120, 16, 8)
-        ctx.set_source_rgba(0.1, 0.1, 0.15, 0.3)
-        ctx.fill()
-    ctx.restore()
-    map_card(ctx, 'SENATORS WARREN & BANKS', 540, 330, 54, '#111111', '#ffd23f', pop(lt - 0.2, 0.25))
+J_A = W_at('And') - 0.1
+J_B = W_at("Nvidia's") - 0.1
 
 
-@shot(31.05, 34.2, z0=1.18, z1=1.0, pan=(0, 15))
-def s_twist(ctx, t, lt):
-    stage(ctx, t, 0.8)
-    # Jensen still the coolest man in the room; the question hangs next to his quote
-    jensen(ctx, 540, 2000, 1.8, t * 0.4, look=(0, 0.2), mouth='smile', rim=1.0)
-    quote_card(ctx, 540, 400, 1.0, ['"There\'s no evidence', 'of any AI chip diversion."'],
-               who='JENSEN HUANG, 2025')
+@shot(J_A, J_B, z0=1.0, z1=1.12, pan=(0, -25))
+def s_jensen_walk(ctx, t, lt):
+    stage(ctx, t)
+    p = ease(clamp(lt / 1.2))
+    x = 1300 - 760 * p
+    jensen(ctx, x, 1820, 1.55, t * 0.4, look=(-1, 0), mouth='smile', rim=0.6 + 0.4 * p)
+    map_card(ctx, 'THE YEAR BEFORE...', 540, 330, 74, '#ffffff', '#04140a', pop(lt - 0.05, 0.25))
+
+
+@shot(J_B, W_at('Send') - 0.15, z0=1.16, z1=1.0, pan=(0, 15))
+def s_jensen_quote(ctx, t, lt):
+    stage(ctx, t, 1.2)
+    turn = clamp(lt / 0.5)
+    jensen(ctx, 540, 1980, 1.85, t * 0.4, look=(-1 + turn, 0.2 * turn), mouth='smirk', rim=1.0)
+    map_card(ctx, 'JENSEN HUANG, NVIDIA CEO', 540, 1300, 50, '#76ff7a', '#04140a', pop(lt - 0.1, 0.25))
+    quote_card(ctx, 540, 470, pop(lt - 0.05, 0.25), ["There's no evidence", 'of any AI chip diversion.'],
+               who='JENSEN HUANG, MAY 2025')
     if t > W_at('"no'):
-        stamp(ctx, 'SERIOUS QUESTIONS?', 540, 700, t - W_at('"no'), col='#ff922b', size=68, rot=-0.06)
+        e = t - W_at('"no')
+        k = pop(e, 0.18)
+        ctx.save()
+        ctx.translate(540, 760)
+        ctx.rotate(-0.05)
+        ctx.scale(k * (1 + 0.6 * max(0, 1 - e / 0.18)), k * (1 + 0.6 * max(0, 1 - e / 0.18)))
+        glow(ctx, 0, 0, 320, '#76ff7a', 0.45)
+        text(ctx, 'NO EVIDENCE', 0, 0, 120, '#ffffff', lw=14, stroke='#062b0d')
+        ctx.restore()
+    if t > W_at('diverted.') - 0.1:
+        # the timeline does the talking
+        k = pop(t - W_at('diverted.') + 0.1, 0.22)
+        ctx.save()
+        ctx.translate(540, 980)
+        ctx.scale(k, k)
+        rrect(ctx, -470, -80, 940, 160, 24)
+        ctx.set_source_rgba(0, 0, 0, 0.85)
+        ctx.fill()
+        text(ctx, 'MAY 2025: "no evidence"', 0, -30, 44, '#9fe8a3', lw=0)
+        text(ctx, 'MAR 2026: 3 CHARGED', 0, 32, 50, '#ff6b6b', lw=0)
+        ctx.restore()
     text(ctx, 'Nvidia and Huang are not accused of wrongdoing.', 540, 1840, 30, '#cfe8d0', lw=6)
 
 
-@shot(34.2, TEASE_A, z0=1.0, z1=1.08)
+@shot(W_at('Send') - 0.15, TEASE_A, z0=1.0, z1=1.08)
 def s_share(ctx, t, lt):
     vgrad(ctx, 0, 0, W, H, '#10233f', '#1d3b63')
-    # your AI-obsessed friend, glued to his phone
     char(ctx, 300, 1780, 1.05, t, skin='tan', hair='short', hair_col='#2b2b2b', shirt='#5b3fd1',
          pants='#2a2f45', mouth='grin', brow='up', look=(1, -0.3), pose='up', seed=8, label='AI')
     for i, w in enumerate(('AGI', 'GPUs', 'PROMPTS')):
         ph = (lt * 0.8 + i / 3) % 1
         text(ctx, w, 160 + i * 120, 900 - ph * 300, 40, '#c7b8ff', lw=6)
-    # phone with the message
     k = pop(lt - 0.1, 0.25)
     ctx.save()
     ctx.translate(760, 980)
@@ -838,7 +871,7 @@ def cap_word(w):
 
 
 def draw_captions(ctx, t):
-    if t >= TEASE_A or 34.2 <= t:   # the share line is on the phone instead
+    if t >= TEASE_A or W_at('Send') - 0.15 <= t:   # the share line is on the phone instead
         return
     for a, b, c in CHUNKS:
         if a <= t < b:
@@ -847,7 +880,7 @@ def draw_captions(ctx, t):
             if not items:
                 return
             size = 92
-            gap = 40
+            gap = 50
             # glue "$2" ".5" into one token
             merged = []
             for it in items:
@@ -930,8 +963,8 @@ def find_shot(t):
     return SHOTS[-1]
 
 
-HITS = [0.0, W_at('chips.'), W_at('One'), 4.5, W_at('evidence'), W_at('charged'), W_at('China,'),
-        GUESS_B, W_at('swap'), W_at('scandal.'), W_at('"no')]
+HITS = [0.0, W_at('chips.'), W_at('One'), W_at('banned.'), W_at('anyway,'), GUESS_B, W_at('move'),
+        W_at('charged.'), W_at('scandal.'), W_at('"no')]
 
 
 def frame(t):

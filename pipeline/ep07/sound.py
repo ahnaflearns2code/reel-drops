@@ -1,4 +1,4 @@
-"""Soft SFX bed for Case Files #007 (no music: music is an ElevenLabs acoustic track mixed in the composition,
+"""Soft SFX bed for Case Files #007 v2 (2026-12-04 re-cut: hair dryer = two ~1s ducked accents only, whole bed ducked under the voice) (no music: music is an ElevenLabs acoustic track mixed in the composition,
 per the 2026-12-02 sound rule). Writes bed.wav."""
 import json, math
 import numpy as np
@@ -6,7 +6,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 SR = 48000
-D = 40.0
+D = 42.6
 N = int(SR * D)
 rng = np.random.default_rng(7)
 WORDS = json.load(open('words.json'))
@@ -22,7 +22,7 @@ def W_at(word, n=1):
     raise KeyError(word)
 
 
-GUESS_B = W_at('thousands') - 0.02
+GUESS_B = W_at('Allegedly,') - 0.05
 
 
 def env(n, a, d):
@@ -261,74 +261,87 @@ def peel(dur=0.6):
 
 
 t0 = 0.0
-# OPENING 0-5s full strength: the hair dryer whirring like a break-in, flashlight click, impacts, ka-ching
-add(hair_dryer_snd(4.4), 0.0, 1.0, pan=-0.2)
-add(click(), 0.0, 0.8, pan=0.4)
-add(_boom(1.4, 50), 0.0, 0.6)
+DRYER_GAIN = 0.32   # SOUND FEEDBACK rule (Ahnaf 2026-12-04): short accent, under the voice, max twice
+# OPENING 0-5s: one short dryer whirr (1.0s), flashlight click, impacts, ka-ching
+add(hair_dryer_snd(1.0), 0.0, DRYER_GAIN, pan=-0.2)
+add(click(), 0.0, 0.7, pan=0.4)
+add(_boom(1.4, 50), 0.0, 0.55)
 for k in range(26):
-    add(tick(), 0.05 + k * 0.1, 0.5)          # counter racing
-add(peel(1.0), 1.25, 0.9)
-add(_scratch(), 1.0, 0.7)
-add(whoosh(0.4), 0.95, 0.7)
+    add(tick(), 0.05 + k * 0.1, 0.4)          # counter racing
+add(peel(1.0), 1.25, 0.8)
+add(whoosh(0.4), 1.05, 0.6)
 add(thud(), W_at('billion'), 0.9)
-add(cha_ching(), W_at('chips.'), 0.9)
-add(_boom(1.0, 55), W_at('chips.'), 0.6)
-add(whoosh(0.35), 2.8, 0.6)
+add(cha_ching(), W_at('chips.'), 0.85)
+add(_boom(1.0, 55), W_at('chips.'), 0.55)
+add(whoosh(0.35), 3.1, 0.55)
 add(thud(), W_at('One'), 1.0)
-add(_boom(1.4, 48), W_at('One'), 0.7)
-# Jensen entrance: one deep natural bass hit + soft whoosh, then the mic-drop hit on "evidence"
-add(lp(whoosh(0.9), 3000), 4.1, 0.5)
-add(bass_hit(2.0), 4.5, 1.0)
-add(thud(), W_at('evidence'), 0.9)
-add(bass_hit(1.4), W_at('evidence'), 0.7)
-# charges
-add(lp(whoosh(0.4), 5000), 9.75, 0.3)
-add(paper(0.4), 9.95, 0.8)
-add(clank(), W_at('charged'), 0.6)
-add(thud(), W_at('charged'), 1.0)
-add(pop(900), W_at('Super'), 0.5)
-# route map
-add(lp(whoosh(0.4), 5000), 12.0, 0.3)
-for k in range(8):
-    add(pop(700 + k * 90), 12.4 + k * 0.5, 0.35)
-add(paper(0.5), 13.6, 0.6)
-add(thud(), W_at('front'), 0.8)
-add(boom(1.2, 50), W_at('China,'), 0.8)
-add(thud(), W_at('China,'), 0.8)
+add(_boom(1.4, 48), W_at('One'), 0.65)
+# ban: chips slide, wall slams, BANNED stamp
+add(lp(whoosh(0.4), 5000), 5.0, 0.35)
+for k in range(6):
+    add(pop(700 + k * 80), 5.3 + k * 0.28, 0.3)
+add(clank(), W_at('China') - 0.1, 0.6)
+add(_boom(1.2, 50), W_at('China') - 0.1, 0.6)
+add(thud(), W_at('banned.'), 1.0)
+# prosecutors: paper slap
+add(lp(whoosh(0.4), 5000), 8.85, 0.3)
+add(paper(0.4), 9.0, 0.7)
+add(pop(900), W_at('Super'), 0.45)
+# sneak route
+add(lp(whoosh(0.4), 5000), 11.45, 0.3)
+for k in range(4):
+    add(pop(700 + k * 120), 11.7 + k * 0.4, 0.3)
+add(thud(), W_at('anyway,'), 0.8)
+add(boom(1.2, 50), W_at('anyway,'), 0.7)
+add(pop(1100), W_at('packed'), 0.5)
 # audit: door rattles up, guess flash, riser into the reveal
-add(rattle(0.8), 17.2, 0.8)
-add(pop(1000), 18.95, 0.6)
-add(riser(1.0), GUESS_B - 1.0, 0.5)
-add(_boom(1.6, 42), GUESS_B, 0.8)
-add(thud(), GUESS_B, 1.0)
-add(clank(), 20.6, 0.4)
+add(rattle(0.8), 14.85, 0.7)
+add(pop(1000), GUESS_B - 0.6, 0.55)
+add(riser(0.8), GUESS_B - 0.8, 0.45)
+add(_boom(1.6, 42), GUESS_B, 0.7)
+add(thud(), GUESS_B, 0.9)
+add(thud(), W_at('thousands'), 0.7)
+add(clank(), W_at('fake'), 0.4)
 add(thud(), W_at('servers...'), 0.8)
-# the swap: hair dryer again (full), sticker peel, REC beeps
-add(hair_dryer_snd(2.5), 21.9, 0.9, pan=-0.3)
-add(peel(0.7), W_at('swap') - 0.1, 0.9)
-add(whoosh(0.5), W_at('swap'), 0.5)
+# the swap: second and last dryer accent (1.0s), sticker peel, REC beeps
+add(hair_dryer_snd(1.0), W_at('hair', 2) - 0.1, DRYER_GAIN, pan=-0.3)
+add(peel(0.7), W_at('move') - 0.1, 0.8)
+add(whoosh(0.5), W_at('move'), 0.45)
 for k in range(3):
-    add(beep(1500, 0.08), 22.0 + k * 1.0, 0.8)
-add(thud(), W_at('stickers.'), 0.9)
-# opinion: soft dryer + paper flutter, scandal hit
-add(hair_dryer_snd(3.6, 0.45), 24.5, 0.6, pan=-0.4)
-add(flutter(3.0), 24.6, 0.6)
+    add(beep(1500, 0.08), 20.8 + k * 1.0, 0.7)
+add(thud(), W_at('fakes.'), 0.9)
+# charges
+add(paper(0.4), 24.15, 0.7)
+add(clank(), W_at('charged.'), 0.55)
+add(thud(), W_at('charged.'), 1.0)
+add(pop(900), W_at('One', 2), 0.5)
+# opinion: paper flutter only (no dryer), scandal hit
+add(flutter(3.0), 28.2, 0.5)
 add(thud(), W_at('scandal.'), 0.9)
-# twist: letter whoosh, then full-strength boom on "no evidence"
-add(lp(whoosh(0.6), 5000), 28.55, 0.5)
-add(paper(0.5), 28.75, 0.7)
-add(thud(), W_at('serious'), 0.6)
-add(bass_hit(1.6), 31.05, 0.6)
-add(_boom(1.4, 46), W_at('"no'), 0.85)
-add(thud(), W_at('"no'), 1.0)
+# twist: Jensen walk-in bass hit, mic-drop on "no evidence", timeline pop
+add(lp(whoosh(0.9), 3000), W_at('And') - 0.3, 0.45)
+add(bass_hit(2.0), W_at('And'), 0.9)
+add(thud(), W_at('"no'), 0.9)
+add(bass_hit(1.4), W_at('"no'), 0.7)
+add(_boom(1.4, 46), W_at('diverted.'), 0.7)
+add(pop(1300), W_at('diverted.'), 0.5)
 # share line: phone pops, send swoosh
-add(pop(1200), 34.3, 0.6)
-add(pop(1500), 36.6, 0.5)
-add(lp(whoosh(0.4), 6000), 37.0, 0.4)
+add(pop(1200), W_at('Send') - 0.1, 0.55)
+add(pop(1500), W_at('AI.'), 0.45)
+add(lp(whoosh(0.4), 6000), 40.1, 0.35)
 # tease + cover
-add(pop(900), 37.45, 0.6)
-add(bell((1046, 1318, 1568), 1.5), 37.5, 0.4)
-add(thud(), 39.4, 0.6)
+add(pop(900), 40.45, 0.55)
+add(bell((1046, 1318, 1568), 1.5), 40.5, 0.35)
+add(thud(), 42.0, 0.55)
+
+# duck the whole bed under the narration (voice always clearly on top)
+duck = np.ones(N)
+for w, s_, e_ in WORDS:
+    duck[int(max(0, s_ - 0.04) * SR):int((e_ + 0.1) * SR)] = 0.55
+k_ = int(0.06 * SR)
+duck = np.convolve(duck, np.ones(k_) / k_, mode='same')
+L *= duck
+R *= duck
 
 L = lp(L, 7500)
 R = lp(R, 7500)
