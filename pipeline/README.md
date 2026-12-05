@@ -23,4 +23,4 @@ How each daily Case Files reel is made (worked example: `ep04/`, McDonald's Mono
    Signed URLs expire on the hour about 2–3 hours after you fetch them; fetch it right before posting.
 8. **Post via Buffer** to Instagram (reel, shareToFeed, isAiGenerated), TikTok (isAiGenerated, title) and
    YouTube (short, categoryId 24, isAiGenerated, madeForKids false). Instagram/TikTok `thumbnailOffset` =
-   duration - 100 ms (the cover frame).
+   export length - 300 ms (middle of the 0.6s cover frame; see PLAYBOOK.md).
