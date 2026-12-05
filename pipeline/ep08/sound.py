@@ -1,4 +1,4 @@
-"""Soft SFX bed for Case Files #007 (no music: music is an ElevenLabs acoustic track mixed in the composition,
+"""Soft SFX bed for Case Files #008 (no music: music is an ElevenLabs acoustic track mixed in the composition,
 per the 2026-12-02 sound rule). Writes bed.wav."""
 import json, math
 import numpy as np

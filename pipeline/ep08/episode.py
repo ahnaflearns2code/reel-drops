@@ -1,4 +1,4 @@
-"""Case Files #007 - Wells Fargo fake accounts. Renders video (no audio)."""
+"""Case Files #008 - Wells Fargo fake accounts. Renders video (no audio)."""
 import json, math, random, sys, os, subprocess
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import cairo
@@ -92,7 +92,7 @@ def price_tag(ctx, x, y, s, t, label='$35,000,000', sold=0.0):
 
 
 
-# ---------------------------------------------------------------- ep07 props
+# ---------------------------------------------------------------- ep08 props (Wells Fargo)
 def bank(ctx, x, y, s, t, label='WELLS FARGO'):
     """generic columned bank building (no logo, name as plain text), base at y"""
     ctx.save()
@@ -574,7 +574,7 @@ def draw_badge(ctx, t):
     ctx.fill()
     rrect(ctx, 58, 136, 44, 32, 5)
     paint(ctx, '#f2c94c', lw=3)
-    text(ctx, 'CASE FILE #007', 215, 152, 32, '#ffffff', align='center')
+    text(ctx, 'CASE FILE #008', 215, 152, 32, '#ffffff', align='center')
     ctx.restore()
 
 
@@ -598,7 +598,7 @@ def draw_cover(ctx):
     paint(ctx, '#f2c94c', lw=4)
     rrect(ctx, 230, 320, 40, 20, 6)
     paint(ctx, '#f2c94c', lw=4)
-    text(ctx, 'CASE FILE #007', 590, 360, 60, '#ffffff')
+    text(ctx, 'CASE FILE #008', 590, 360, 60, '#ffffff')
     text(ctx, 'THE $3 BILLION', 540, 560, 110, '#ffd23f', lw=16)
     text(ctx, 'WELLS FARGO', 540, 690, 120, '#ffffff', lw=16)
     text(ctx, 'FAKE ACCOUNT SCAM', 540, 815, 88, '#ffffff', lw=16)
