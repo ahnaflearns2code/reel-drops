@@ -7,9 +7,8 @@ from scipy.signal import butter, sosfilt
 
 SR = 48000
 import os
-_wf = 'words.json' if os.path.exists('words.json') else 'words_est.json'
-_W = json.load(open(_wf))
-D = max(45.7, _W[-1][2] + 0.1 + 1.85)
+_W = json.load(open('words.json'))
+D = 42.5
 N = int(SR * D)
 rng = np.random.default_rng(7)
 WORDS = _W
@@ -273,61 +272,78 @@ def stamp_hit():
 
 
 B = lambda w, n=1: W_at(w, n)
-cuts = [B('Workers'), B('But'), B('Then'), B('Honestly?')]
+cuts = [B('A'), B('Their'), B('But', 2), B('And')]
 for c in cuts:
     add(lp(whoosh(0.4), 5000), c - 0.3, 0.3, pan=rng.uniform(-0.3, 0.3))
 
-# OPENING 0-5s at full strength: impact, cards fluttering, ka-ching, scratch, big hit on the name
+# OPENING 0-5s at full strength
 add(_boom(1.4, 50), 0.0, 0.7)
-add(flutter(2.5), 0.0, 1.0)
-add(cha_ching(), 0.05, 0.8)
-for k in range(14):
-    add(tick(), 0.1 + k * 0.12, 0.6)
-add(_scratch(), B('Wells') - 0.35, 0.9)
-add(_boom(1.6, 45), B('Wells'), 0.9)
-add(thud(), B('Wells'), 1.0)
-add(cha_ching(), B('Wells') + 0.5, 0.8)
-add(flutter(1.5), B('Wells'), 0.8)
+# story sound accent 1 of 2: phone notification dings, 1.2s only (SOUND FEEDBACK rule)
+for k in range(10):
+    add(bell((1568 + (k % 3) * 120, 2349), 0.22), 0.02 + k * 0.12, 0.32, pan=rng.uniform(-0.4, 0.4))
+add(whoosh(0.4), 1.35 - 0.3, 0.6)
+add(flutter(1.8), 1.35, 0.8)
+add(stamp_hit(), B('fake'), 0.9)
+add(_scratch(), B('It') - 0.3, 0.9)
+add(riser(0.9), B('three') - 0.9, 0.5)
+add(_boom(1.6, 45), B('three'), 1.0)
+add(thud(), B('three'), 1.0)
+add(clank(), B('three'), 0.6)
+add(cha_ching(), B('billion'), 0.8)
+add(flutter(1.6), B('three'), 0.8)
+add(coins(1.2), B('dollar'), 0.6)
 
-add(pop(800), B('Workers'), 0.5)
-for k in range(6):
-    add(pop(500 + k * 90), B('Workers') + 0.1 + k * 0.13, 0.4)
+add(paper(0.5), B('A') + 0.1, 0.5)
+add(stamp_hit(), B('asking'), 0.9)
+for k in range(8):
+    add(pop(500 + k * 90), B('eight') - 0.3 + k * 0.07, 0.4)
+add(_boom(1.2, 55), B('Eight'), 0.6)
+add(buzzer(), B('Eight') - 0.02, 0.15)
+for k in range(9):
+    add(tick(), B('So') + k * 0.12, 0.5)
 add(stamp_hit(), B('faked'), 1.0)
 add(paper(0.8), B('Forged') - 0.1, 0.8)
-add(stamp_hit(), B('Forged') + 0.6, 0.9)
+add(stamp_hit(), B('Forged') + 0.5, 0.9)
 for k in range(4):
     add(pop(1000 + k * 150), B('Secret') + k * 0.12, 0.5)
-add(coins(1.5), B('moved'), 0.8)
+add(coins(1.2), B('moved'), 0.6)
+# story sound accent 2 of 2: three short dings as the fee letters land
 for k in range(3):
-    add(paper(0.3), B('People') + 0.15 + k * 0.25, 0.6)
-add(stamp_hit(), B('never'), 0.9)
-add(_scratch(), B('But') - 0.1, 0.8)
-add(pop(900), B('twenty'), 0.5)
+    add(bell((1318, 1760), 0.25), B('then') + 0.1 + k * 0.2, 0.3)
+add(stamp_hit(), B('fees.'), 0.9)
+add(_scratch(), B('But', 2) - 0.1, 0.8)
 for k in range(30):
-    add(tick(), B('fired') + k * 0.04, 0.5)
-add(stamp_hit(), B('fired') + 0.2, 1.0)
-add(clank(), B('Then') + 0.3, 0.5)
-add(riser(0.9), B('three', 2) - 0.9, 0.5)
-add(boom(1.6, 42), B('three', 2), 0.8)
-add(cha_ching(), B('three', 2) + 1.0, 0.7)
-add(flutter(1.5), B('three', 2), 0.7)
-add(pop(1000), B('And') + 0.25, 0.6)
+    add(tick(), B('Over') + k * 0.05, 0.4)
+add(stamp_hit(), B('fired.'), 1.0)
+add(pop(1000), B('And') + 0.3, 0.6)
 add(riser(0.8), GUESS_B - 0.8, 0.5)
-for k in range(25):
+for k in range(22):
     add(tick(), GUESS_B + k * 0.04, 0.6)
-add(cha_ching(), GUESS_B + 1.0, 0.7)
-# twist at full strength
-add(_boom(1.4, 48), B('banned'), 0.8)
-add(clank(), B('banned'), 0.8)
-add(thud(), B('cheap.'), 0.8)
+add(cha_ching(), GUESS_B + 0.9, 0.7)
+# twist at full strength: vault doors slam
+add(_boom(1.4, 48), B('banned') + 0.3, 0.9)
+add(clank(), B('banned') + 0.3, 0.9)
+add(thud(), B('banned') + 0.3, 1.0)
+add(pop(800), B('Honestly?') + 0.15, 0.6)
+add(thud(), B('cheap.'), 0.6)
+add(pop(1200), B('Send') + 0.3, 0.5)
 tA = _W[-1][2] + 0.1
 add(pop(900), tA + 0.03, 0.6)
-add(bell((1046, 1318, 1568), 1.5), tA + 0.08, 0.4)
+add(bell((1046, 1318, 1568), 1.2), tA + 0.08, 0.35)
+
+# duck the whole bed under the narration (voice always clearly on top)
+duck = np.ones(N)
+for w, s_, e_ in WORDS:
+    duck[int(max(0, s_ - 0.04) * SR):int((e_ + 0.1) * SR)] = 0.55
+k_ = int(0.06 * SR)
+duck = np.convolve(duck, np.ones(k_) / k_, mode='same')
+L *= duck
+R *= duck
 
 L = lp(L, 7500)
 R = lp(R, 7500)
 mix = np.stack([L, R], axis=1)
-fade = int(0.6 * SR)
+fade = int(0.4 * SR)
 mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
 peak = np.max(np.abs(mix))
 mix = np.tanh(mix / max(peak, 1e-9) * 1.2) / np.tanh(1.2) * 0.35  # peak ~ -9 dBFS, soft
