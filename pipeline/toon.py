@@ -128,6 +128,14 @@ def head(ctx, x, y, r, t, o):
         ctx.close_path()
         paint(ctx, o.get('hair_col', '#3b2a20'), lw=6)
         ctx.restore()
+    elif hair == 'bun':
+        hc = o.get('hair_col', '#2a1a12')
+        ctx.arc(x, y - r * 1.02, r * 0.36, 0, 2 * math.pi)
+        paint(ctx, hc, lw=6)
+        ctx.move_to(x - r * 1.0, y + r * 0.1)
+        ctx.curve_to(x - r * 1.05, y - r * 1.25, x + r * 1.05, y - r * 1.25, x + r * 1.0, y + r * 0.1)
+        ctx.curve_to(x + r * 0.75, y - r * 0.55, x - r * 0.75, y - r * 0.55, x - r * 1.0, y + r * 0.1)
+        paint(ctx, hc, lw=6)
     elif hair == 'side':
         ctx.move_to(x - r * 0.98, y - r * 0.05)
         ctx.curve_to(x - r * 1.0, y - r * 1.2, x + r * 1.1, y - r * 1.25, x + r * 0.98, y - r * 0.1)
